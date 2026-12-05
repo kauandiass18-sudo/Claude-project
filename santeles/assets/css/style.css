@@ -465,11 +465,8 @@ address { font-style: normal; }
   filter: drop-shadow(0 0 6px rgba(255, 91, 31, 0.9));
 }
 .hero__lead { max-width: 34em; color: #cfc8be; font-size: clamp(16px, 1.25vw, 19px); margin-bottom: 26px; }
-.hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+.hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero__acoes .btn { flex: 1 1 auto; }
-.hero__dados { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--giz); }
-.hero__dados li { display: inline-flex; align-items: center; gap: 8px; }
-.hero__dados .i { color: var(--laranja); width: 16px; height: 16px; }
 
 @media (min-width: 560px) {
   .hero__acoes .btn { flex: 0 0 auto; }
@@ -578,8 +575,6 @@ html:not(.anim) .fita__trilho { animation: fita 36s linear infinite; }
 .estilos { position: relative; padding: clamp(40px, 8vh, 90px) 0 clamp(70px, 12vh, 120px); }
 .estilos__palco { position: relative; }
 .estilos__cab { padding: 0 var(--pad); max-width: 760px; }
-.estilos__intro { color: var(--giz); margin-top: 18px; max-width: 30em; }
-.estilos__intro b { color: var(--papel); font-weight: 600; }
 .estilos__dica {
   display: inline-flex;
   align-items: center;
@@ -750,21 +745,6 @@ html:not(.anim) .fita__trilho { animation: fita 36s linear infinite; }
 .poster__cta { margin-top: auto; }
 .poster__cta:focus-visible { outline-color: var(--laranja-escuro); }
 
-/* último painel: foto de referência */
-.poster--fim .poster__papel {
-  background: transparent;
-  color: var(--papel);
-  border: 1.5px dashed var(--borda-forte);
-  box-shadow: none;
-  justify-content: flex-end;
-  padding: 28px 24px 24px;
-}
-.poster--fim .poster__papel::before { display: none; }
-.fim__titulo { font: 400 clamp(40px, 3.6vw, 52px)/0.92 var(--f-display); text-transform: uppercase; margin-bottom: 16px; }
-.fim__titulo em { font-family: var(--f-serif); font-style: italic; text-transform: none; color: var(--laranja); font-size: 1.08em; }
-.fim__txt { color: var(--giz); margin-bottom: 24px; }
-.fim__icone { width: 54px; height: 54px; color: var(--laranja); margin-bottom: auto; stroke-width: 1.5; }
-
 /* modo pinado (desktop com animação) — ativado pelo JS */
 .estilos.is-pin { height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
 .estilos.is-pin .estilos__palco {
@@ -810,7 +790,6 @@ html:not(.anim) .fita__trilho { animation: fita 36s linear infinite; }
   scroll-margin-top: 0;
 }
 .agendar__cab { max-width: 760px; margin-bottom: clamp(36px, 6vh, 64px); }
-.agendar__intro { color: var(--giz); margin-top: 18px; max-width: 32em; }
 
 .agenda { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
 @media (min-width: 1000px) {
@@ -861,8 +840,6 @@ html:not(.anim) .fita__trilho { animation: fita 36s linear infinite; }
   20%, 60% { transform: translateX(-6px); }
   40%, 80% { transform: translateX(6px); }
 }
-.passo__dica { display: flex; gap: 8px; align-items: center; margin-top: 14px; font-size: 13.5px; color: var(--giz); }
-.passo__dica .i { width: 15px; height: 15px; color: var(--laranja); }
 
 /* entradas escondidas, mas acessíveis por teclado */
 .opcao input,
@@ -1186,7 +1163,6 @@ textarea.campo { min-height: 104px; resize: vertical; margin-top: 12px; }
 }
 .impresso::before { left: -26px; top: 14px; transform: rotate(-38deg); }
 .impresso::after { right: -26px; bottom: 30px; transform: rotate(-38deg); }
-.casa__lead { margin-top: 22px; max-width: 32em; color: #3d3832; font-size: clamp(16px, 1.2vw, 18px); }
 
 .placa { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 34px 0 10px; transform-origin: 30% -30px; }
 .placa__rua,

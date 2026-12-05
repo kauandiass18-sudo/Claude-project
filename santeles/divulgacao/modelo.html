@@ -95,14 +95,12 @@ em { font-style: italic; }
 .sobre::before { content: ""; width: 44px; height: 3px; background: currentColor; }
 .story .nome { margin-top: 26px; font: 400 132px/0.92 var(--f-display); text-transform: uppercase; letter-spacing: 0.004em; }
 .story .nome em { font: italic 400 1.1em/0.8 var(--f-serif); text-transform: none; color: var(--laranja); }
-.story .desc { margin-top: 28px; max-width: 880px; font: 400 33px/1.38 var(--f-sans); color: #cfc8be; }
 
 .cta { position: absolute; left: 72px; right: 72px; z-index: 5; display: flex; align-items: center; gap: 26px; }
 .cta__txt { font: 400 76px/1 var(--f-display); text-transform: uppercase; color: var(--papel); }
 .cta__txt em { font: italic 400 1.16em/0.8 var(--f-serif); text-transform: none; color: var(--laranja); }
 .cta .seta { width: 92px; height: 92px; flex: none; border-radius: 50%; background: var(--laranja); color: var(--asfalto); display: grid; place-items: center; }
 .cta .seta svg { width: 46px; height: 46px; }
-.cta__sub { position: absolute; left: 0; top: calc(100% + 24px); font: 400 29px/1.3 var(--f-sans); color: var(--giz); white-space: nowrap; }
 
 /* story de lançamento */
 .geral .fundo { position: absolute; inset: 0 0 auto 0; height: 1180px; z-index: 1; overflow: hidden; }
@@ -152,7 +150,7 @@ em { font-style: italic; }
 /* ---------- cartaz de balcão (A5) ---------- */
 @page { size: 148mm 210mm; margin: 0; }
 @media print { html, body { background: #fff; } }
-.cartaz-a5 { width: 148mm; height: 210mm; background: #fff; color: var(--tinta); padding: 11mm 12mm 10mm; display: flex; flex-direction: column; }
+.cartaz-a5 { width: 148mm; height: 210mm; background: #fff; color: var(--tinta); padding: 11mm 12mm 9mm; display: flex; flex-direction: column; }
 .cartaz-a5 .topo { display: flex; justify-content: space-between; align-items: center; }
 .cartaz-a5 .marca { gap: 3mm; font-size: 3.6mm; }
 .cartaz-a5 .marca .poste { --listra: 3.2mm; width: 3.6mm; height: 9.4mm; border-radius: 2mm; box-shadow: 0 0 0 0.5mm var(--tinta); }
@@ -161,26 +159,22 @@ em { font-style: italic; }
 .cartaz-a5 .titulo { margin-top: 6.5mm; font: 400 14.2mm/0.88 var(--f-display); text-transform: uppercase; letter-spacing: 0.004em; }
 .cartaz-a5 .titulo .l { display: block; }
 .cartaz-a5 .titulo em { display: block; font: italic 400 1.14em/1 var(--f-serif); text-transform: none; color: var(--laranja-escuro); margin: -0.03em 0 0.1em; }
-.cartaz-a5 .meio { display: grid; grid-template-columns: 56mm 1fr; gap: 7mm; align-items: center; margin-top: 6.5mm; }
-.mira { position: relative; width: 56mm; height: 56mm; padding: 3.2mm; }
+.cartaz-a5 .meio { display: flex; flex-direction: column; align-items: center; gap: 3.5mm; margin-top: 6mm; }
+.cartaz-a5 .legenda { font: 400 2.8mm/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--giz-papel); }
+.mira { position: relative; width: 52mm; height: 52mm; padding: 3mm; }
 .mira i { position: absolute; width: 9mm; height: 9mm; border: 0 solid var(--laranja); }
 .mira i:nth-child(1) { left: 0; top: 0; border-width: 1.2mm 0 0 1.2mm; border-top-left-radius: 2mm; }
 .mira i:nth-child(2) { right: 0; top: 0; border-width: 1.2mm 1.2mm 0 0; border-top-right-radius: 2mm; }
 .mira i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.2mm 1.2mm; border-bottom-left-radius: 2mm; }
 .mira i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.2mm 1.2mm 0; border-bottom-right-radius: 2mm; }
 .mira svg { width: 100%; height: 100%; }
-.passos { list-style: none; counter-reset: p; }
-.passos li { counter-increment: p; display: grid; grid-template-columns: 7mm 1fr; gap: 1.5mm; align-items: baseline; font: 400 3.4mm/1.3 var(--f-sans); padding: 1.9mm 0; border-top: 0.3mm solid rgba(20, 20, 20, 0.16); }
-.passos li:first-child { border-top: 0; }
-.passos li::before { content: counter(p, decimal-leading-zero); font: 400 2.6mm/1 var(--f-mono); color: var(--laranja-escuro); letter-spacing: 0.1em; }
-.passos b { font-weight: 600; }
-.cartaz-a5 .tabela { --dente: 3mm; position: relative; margin-top: 7mm; padding: 4mm 5mm 3.4mm; font-size: 3.1mm; box-shadow: none; border: 0.3mm solid rgba(20, 20, 20, 0.12); border-bottom: 0; }
+.cartaz-a5 .tabela { --dente: 3mm; position: relative; margin-top: 6mm; padding: 4mm 5mm 3.4mm; font-size: 3.1mm; box-shadow: none; border: 0.3mm solid rgba(20, 20, 20, 0.12); border-bottom: 0; }
 .cartaz-a5 .tabela::after { bottom: -2.7mm; }
 .cartaz-a5 .tabela__cab { font-size: 2.6mm; padding-bottom: 2.4mm; margin-bottom: 1mm; }
 .cartaz-a5 .tabela li { padding: 1.15mm 0; }
 .cartaz-a5 .tabela li .v { font-size: 1.45em; }
 .cartaz-a5 .rodape { margin-top: auto; padding-top: 4mm; display: flex; justify-content: space-between; gap: 4mm; font: 400 2.5mm/1.45 var(--f-mono); letter-spacing: 0.06em; color: var(--giz-papel); }
-.cartaz-a5 .rodape b { display: block; font-weight: 400; color: var(--tinta); }
+.cartaz-a5 .rodape b { font-weight: 400; color: var(--tinta); }
 .cartaz-a5 .rodape .dir { text-align: right; }
 </style>
 </head>
@@ -235,8 +229,8 @@ em { font-style: italic; }
       '<figure class="cartaz"><div class="foto" style="height:540px"><img src="../assets/img/' + foto + '.jpg" style="object-position:' + (RECORTE[foto] || "50% 40%") + '" alt=""></div>' +
       "<figcaption>" + esc(s.resumo || s.nome) + ".</figcaption></figure>" +
       seloHTML(s) +
-      '<section class="texto"><p class="sobre">Estilo Nº ' + dois(i + 1) + '</p><h1 class="nome">' + nome + '</h1><p class="desc">' + esc(s.descricao) + "</p></section>" +
-      '<footer class="cta"><p class="cta__txt">Agende pelo <em>link</em></p><span class="seta">' + SETA + '</span><p class="cta__sub">Escolha o dia e a hora · o pedido chega no WhatsApp</p></footer>' +
+      '<section class="texto"><p class="sobre">Estilo Nº ' + dois(i + 1) + '</p><h1 class="nome">' + nome + "</h1></section>" +
+      '<footer class="cta"><p class="cta__txt">Agende pelo <em>link</em></p><span class="seta">' + SETA + "</span></footer>" +
       '<div class="grao"></div>';
     // Depois das fontes: o texto começa logo abaixo do cartaz e a chamada fica acima da área
     // do adesivo de link. Se o nome ocupar duas linhas e o texto não couber, a foto encolhe.
@@ -254,7 +248,7 @@ em { font-style: italic; }
       if (sobra > 0) { caixaFoto.style.height = alturaFoto - sobra + "px"; acomodar(); }
       var cta = el.querySelector(".cta");
       cta.style.top = Math.max(1468, texto.offsetTop + texto.offsetHeight + 64) + "px";
-      areaSegura(cta.offsetTop + cta.offsetHeight + 70);
+      areaSegura(cta.offsetTop + cta.offsetHeight);
     };
   }
 
@@ -307,10 +301,14 @@ em { font-style: italic; }
       '<div class="topo">' + MARCA + '<span class="cidade">' + esc(e.cidade) + " – " + esc(e.uf) + "</span></div>" +
       '<h1 class="titulo"><span class="l">Agende o</span><em>próximo corte</em><span class="l">pelo celular.</span></h1>' +
       '<div class="meio"><div class="mira"><i></i><i></i><i></i><i></i>' + qrSvg + "</div>" +
-      '<ol class="passos"><li><span><b>Aponte a câmera</b> para o código.</span></li><li><span><b>Escolha</b> o estilo, o dia e a hora.</span></li><li><span><b>Envie</b> o pedido pelo WhatsApp.</span></li><li><span>A barbearia <b>confirma</b> por lá.</span></li></ol></div>' +
+      '<p class="legenda">Aponte a câmera do celular</p></div>' +
       tabelaHTML("") +
-      '<div class="rodape"><span><b>' + esc(e.rua) + "</b>" + esc(e.bairro) + "</span>" +
-      '<span class="dir"><b>WhatsApp ' + esc(C.whatsappExibicao) + "</b>@" + esc(C.instagram) + "</span></div>";
+      '<div class="rodape"><b>' + esc(e.rua) + " · " + esc((e.bairro || "").replace(/^Bairro /, "")) + "</b>" +
+      '<b class="dir">WhatsApp ' + esc(C.whatsappExibicao) + "</b></div>";
+    // tudo precisa caber na folha: se não couber, o gerar.js para com erro em vez de cortar
+    return function () {
+      if (el.scrollHeight > el.clientHeight + 1) throw new Error("o cartaz não cabe na folha A5 (" + el.scrollHeight + " > " + el.clientHeight + " px)");
+    };
   }
 
   function falha(erro) {
@@ -320,7 +318,7 @@ em { font-style: italic; }
   var ajustar = null;
   try {
     if (peca === "geral") ajustar = geral();
-    else if (peca === "cartaz") cartazA5();
+    else if (peca === "cartaz") ajustar = cartazA5();
     else ajustar = story(q.get("servico") || "corte");
   } catch (erro) {
     falha(erro);

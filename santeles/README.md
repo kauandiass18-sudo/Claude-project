@@ -43,7 +43,7 @@ de barba não aparecem porque não foram informados.
 | 4 | Agendamento | `#agendar` | 4 passos (estilo, dia, horário, nome) e a comanda que se preenche ao vivo |
 | 5 | Depoimentos | — | Fica escondida até existirem depoimentos reais |
 | 6 | A casa | `#casa` | Foto do barbeiro, placa da rua e botões Como chegar, WhatsApp e Instagram |
-| 7 | Dúvidas | `#duvidas` | 6 perguntas frequentes |
+| 7 | Dúvidas | `#duvidas` | 3 perguntas: confirmação do horário, preço do nevou e como remarcar |
 | 8 | Chamada final e rodapé | — | Último botão de agendar, endereço e contatos |
 
 No celular, uma barra fixa com **Agendar horário** e o WhatsApp aparece depois
@@ -67,7 +67,7 @@ Pode confirmar pra mim?
 
 - O horário é de **preferência**: o site não reserva vagas (não há sistema por
   trás). A barbearia confirma ou sugere outro horário na conversa. A página
-  avisa isso no topo, no passo do horário, na comanda e nas dúvidas.
+  avisa isso no topo, na comanda e nas dúvidas.
 - Dias fechados e horários que já passaram (com a antecedência configurada) não
   aparecem.
 - O nome fica guardado no navegador do cliente para a próxima vez.

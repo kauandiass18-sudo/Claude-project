@@ -35,6 +35,7 @@ window.SANTELES = {
    * - foto: nome do arquivo em assets/img (sem extensão). Sem foto, o card
    *   vira um cartaz só de texto.
    * - frase: (só no cartaz de texto) a frase pequena embaixo do preço.
+   * - descricao: (opcional) texto curto embaixo do nome no cartaz.
    * - thumb: foto pequena usada na lista do agendamento.
    */
   servicos: [
@@ -43,7 +44,6 @@ window.SANTELES = {
       nome: "Corte",
       preco: 35,
       resumo: "Degradê, social, do seu jeito",
-      descricao: "O de sempre, do jeito que você pedir, com acabamento na régua.",
       foto: null,
       frase: "Qualidade e estilo para você.",
       thumb: "corte"
@@ -53,7 +53,6 @@ window.SANTELES = {
       nome: "Corte + Freestyle",
       preco: 50,
       resumo: "Desenho na lateral",
-      descricao: "Degradê com desenho riscado na lateral, do traço fino ao mais ousado.",
       foto: "freestyle",
       alt: "Corte com degradê e desenho freestyle riscado na lateral da cabeça",
       largura: 646,
@@ -64,7 +63,6 @@ window.SANTELES = {
       nome: "Corte + Pigmentação",
       preco: 50,
       resumo: "Contorno marcado e mais cor",
-      descricao: "Degradê com pigmentação, que reforça o contorno e deixa o corte mais definido.",
       foto: "pigmentacao",
       alt: "Cabelo crespo curto com degradê baixo, pigmentação e contorno marcado na testa",
       largura: 669,
@@ -75,7 +73,6 @@ window.SANTELES = {
       nome: "Luzes + Corte",
       preco: 150,
       resumo: "Mechas claras nas pontas",
-      descricao: "Luzes espalhadas pelas pontas, com o corte feito junto.",
       foto: "luzes",
       alt: "Cabelo castanho com luzes claras nas pontas, penteado com textura",
       largura: 669,
@@ -86,7 +83,6 @@ window.SANTELES = {
       nome: "Nevou completo",
       preco: null,
       resumo: "Platinado total",
-      descricao: "Platinado do começo ao fim, no branco gelo. O valor é combinado pelo WhatsApp.",
       foto: "nevou",
       alt: "Cabelo curto platinado, totalmente branco, com contorno marcado",
       largura: 669,

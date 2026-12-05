@@ -160,10 +160,8 @@
 
     var corpo = cria("div", "poster__corpo");
     corpo.appendChild(cria("h3", "poster__nome", s.nome));
-    var desc = cria("p", "poster__desc", s.descricao || "");
-    corpo.appendChild(desc);
-    var sr = cria("span", "sr-only", " Preço: " + preco(s.preco) + ".");
-    desc.appendChild(sr);
+    if (s.descricao) corpo.appendChild(cria("p", "poster__desc", s.descricao));
+    corpo.appendChild(cria("p", "sr-only", "Preço: " + preco(s.preco) + "."));
     var cta = cria("a", "btn btn--escuro btn--bloco poster__cta");
     cta.href = "#agendar";
     cta.setAttribute("data-quero", s.id);
@@ -177,25 +175,11 @@
     return li;
   }
 
-  function cartazFinal(i) {
-    var li = cria("li", "poster poster--fim");
-    var papel = cria("div", "poster__papel");
-    papel.style.setProperty("--r", ROT[i % ROT.length] + "deg");
-    papel.innerHTML =
-      '<svg class="i fim__icone" aria-hidden="true" focusable="false"><use href="#i-msg" xlink:href="#i-msg"/></svg>' +
-      '<h3 class="fim__titulo">Tem foto de <em>referência?</em></h3>' +
-      '<p class="fim__txt">Mande no WhatsApp junto com o agendamento e chegue com o estilo combinado.</p>' +
-      '<a class="btn btn--laranja btn--bloco" href="#agendar">Agendar agora ' + svgIcone("i-seta") + "</a>";
-    li.appendChild(papel);
-    return li;
-  }
-
   function montarEstilos() {
     var lista = $("[data-estilos]");
     if (!lista || !servicos.length) return;
     var frag = d.createDocumentFragment();
     servicos.forEach(function (s, i) { frag.appendChild(cartaz(s, i)); });
-    frag.appendChild(cartazFinal(servicos.length));
     lista.appendChild(frag);
   }
 
