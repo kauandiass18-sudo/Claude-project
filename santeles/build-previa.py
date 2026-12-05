@@ -36,6 +36,7 @@ assert n >= 4, "fontes não encontradas no CSS"
 troca('<link rel="stylesheet" href="assets/css/style.css">', "<style>\n" + css + "\n</style>")
 html = re.sub(r"\n\s*<link rel=\"preload\"[^>]*>", "", html)
 html = re.sub(r"\n\s*<link rel=\"apple-touch-icon\"[^>]*>", "", html)
+html = re.sub(r"\n\s*<link rel=\"manifest\"[^>]*>", "", html)
 troca('href="assets/img/favicon.svg"', 'href="%s"' % dados("assets/img/favicon.svg", "image/svg+xml"))
 
 # Fotos fixas do HTML (topo e "A casa"): só o WebP, embutido
@@ -74,7 +75,7 @@ for rel in (
     antes = mapa if rel.endswith("app.js") else ""
     troca('<script src="%s"></script>' % rel, antes + "<script>\n" + src + "\n</script>")
 
-assert not re.search(r"""(?:src|href|srcset)=["']assets/|url\(["']?\.\./""", html), "sobrou caminho relativo para assets/"
+assert not re.search(r"""(?:src|href|srcset)=["'](?:assets/|site\.webmanifest)|url\(["']?\.\./""", html), "sobrou caminho relativo para assets/"
 saida = d.parent / "santeles-previa.html"
 saida.write_text(html, encoding="utf-8")
 print("%s  %.0f KB" % (saida.name, saida.stat().st_size / 1024))

@@ -75,6 +75,26 @@
   function linkWhats(texto) { return "https://wa.me/" + whatsapp + (texto ? "?text=" + encodeURIComponent(texto) : ""); }
 
   /* ------------------------------------------------------------------
+     medição: eventos para o Google Tag Manager (dataLayer) e o GA4 (gtag).
+     Nenhum script de terceiros vem instalado e nenhum dado pessoal
+     (nome, observação) entra nos eventos.
+     ------------------------------------------------------------------ */
+  function registrar(evento, dados) {
+    var params = dados || {};
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(Object.assign({ event: evento }, params));
+      if (typeof window.gtag === "function") window.gtag("event", evento, params);
+    } catch (e) {}
+  }
+  // de que parte da página veio o clique: topo, agendar, casa, duvidas, final, rodape ou barra
+  function localDe(el) {
+    if (el.closest("[data-dock]")) return "barra";
+    var z = el.closest("[data-zona], section[id]");
+    return z ? z.getAttribute("data-zona") || z.id : "pagina";
+  }
+
+  /* ------------------------------------------------------------------
      dados fixos da página (vêm do config.js)
      ------------------------------------------------------------------ */
   function preencherDados() {
@@ -133,7 +153,7 @@
         pr.appendChild(d.createTextNode(numero(s.preco)));
       }
       tipo.appendChild(pr);
-      tipo.appendChild(cria("span", "tipo__frase", "do jeito que você pedir."));
+      tipo.appendChild(cria("span", "tipo__frase", s.frase || "do jeito que você pedir."));
       midia.appendChild(tipo);
     }
     midia.appendChild(cria("span", "poster__num", "Nº " + dois(i + 1)));
@@ -471,9 +491,14 @@
       if (falta.length) {
         e.preventDefault();
         alertar(falta[0].passo);
+        registrar("agendamento_incompleto", { campos: falta.map(function (f) { return f.passo; }).join(",") });
         return;
       }
       try { window.localStorage.setItem("santeles.nome", campoNome.value.trim()); } catch (err) {}
+      var s = servicoPorId(estado.servico);
+      var lead = { metodo: "whatsapp", servico: s.id, currency: "BRL" };
+      if (s.preco != null) lead.value = s.preco;
+      registrar("generate_lead", lead);
     });
 
     // a lista de horários de hoje muda com o relógio: refaz ao voltar para a aba
@@ -544,14 +569,22 @@
 
   function ligarLinks() {
     d.addEventListener("click", function (e) {
-      var quero = e.target.closest ? e.target.closest("[data-quero]") : null;
+      if (!e.target.closest) return;
+      var quero = e.target.closest("[data-quero]");
       if (quero) {
         e.preventDefault();
         escolherServico(quero.getAttribute("data-quero"));
+        registrar("escolher_estilo", { servico: quero.getAttribute("data-quero"), local: "cartaz" });
         irPara($('[data-passo="dia"]'));
         return;
       }
-      var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      var fora = e.target.closest("a[data-wa], a[data-mapa], a[data-ig]");
+      if (fora) {
+        var evento = fora.hasAttribute("data-wa") ? "contato_whatsapp" : fora.hasAttribute("data-mapa") ? "como_chegar" : "abrir_instagram";
+        registrar(evento, { local: localDe(fora) });
+        return;
+      }
+      var a = e.target.closest('a[href^="#"]');
       if (!a || a.classList.contains("pular") || a.hasAttribute("data-enviar")) return;
       var id = a.getAttribute("href");
       if (id.length < 2) return;
@@ -680,19 +713,35 @@
       .fromTo(".hero [data-in]", { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1, stagger: 0.08 }, 0.7)
       .fromTo(".selo", { autoAlpha: 0, scale: 0.3, rotation: -40 }, { autoAlpha: 1, scale: 1, rotation: -8, duration: 1.1, ease: "back.out(1.7)" }, 1.2);
 
-    /* --- herói em paralaxe --- */
-    gsap.to(".hero__moldura picture", {
-      yPercent: 9, ease: "none",
+    /* --- herói em camadas: cada plano sai num ritmo (o título se abre, a foto afunda, o selo flutua) --- */
+    gsap.timeline({
+      defaults: { ease: "none" },
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
+    })
+      .to(".hero__moldura picture", { yPercent: 9, scale: 1.07 }, 0)
+      .to(".hero__tag", { xPercent: -14 }, 0)
+      .to(".hero__texto", { yPercent: -8 }, 0)
+      .to(".hero__titulo .linha:nth-child(1)", { yPercent: -48 }, 0)
+      .to(".hero__titulo .linha:nth-child(2)", { yPercent: -20 }, 0)
+      .to(".selo", { yPercent: -70 }, 0);
+
+    /* --- poste da marca: gira mais rápido quando a página corre --- */
+    var giros = [];
+    $$(".poste").forEach(function (p) {
+      if (p.getAnimations) giros = giros.concat(p.getAnimations());
     });
-    gsap.to(".hero__tag", {
-      xPercent: -14, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-    });
-    gsap.to(".hero__texto", {
-      yPercent: -8, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true }
-    });
+    if (giros.length) {
+      var ritmo = { v: 1 };
+      var girar = function () { giros.forEach(function (a) { a.playbackRate = ritmo.v; }); };
+      ST.create({
+        start: 0, end: "max",
+        onUpdate: function (self) {
+          var v = Math.abs(self.getVelocity());
+          gsap.to(ritmo, { v: 1 + Math.min(v / 260, 5), duration: 0.2, overwrite: true, onUpdate: girar });
+          gsap.to(ritmo, { v: 1, duration: 1.3, delay: 0.25, ease: "power2.out", onUpdate: girar });
+        }
+      });
+    }
 
     /* --- fita: corre sempre e acelera com a rolagem --- */
     var trilhoFita = $(".fita__trilho");

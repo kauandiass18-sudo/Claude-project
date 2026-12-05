@@ -34,6 +34,7 @@ window.SANTELES = {
    * - preco: número em reais. Use null para "Sob consulta".
    * - foto: nome do arquivo em assets/img (sem extensão). Sem foto, o card
    *   vira um cartaz só de texto.
+   * - frase: (só no cartaz de texto) a frase pequena embaixo do preço.
    * - thumb: foto pequena usada na lista do agendamento.
    */
   servicos: [
@@ -44,6 +45,7 @@ window.SANTELES = {
       resumo: "Degradê, social, do seu jeito",
       descricao: "O de sempre, do jeito que você pedir, com acabamento na régua.",
       foto: null,
+      frase: "Qualidade e estilo para você.",
       thumb: "corte"
     },
     {

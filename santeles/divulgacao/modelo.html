@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Santeles · peças de divulgação</title>
+<!--
+  Modelo das peças de divulgação. Não abra direto: rode  node divulgacao/gerar.js
+  Ele lê preços, estilos e contatos do assets/js/config.js e gera:
+    ?peca=story&servico=<id>  story de um estilo (1080×1920)
+    ?peca=geral               story de lançamento com a tabela (1080×1920)
+    ?peca=cartaz              cartaz de balcão com QR (A5)
+-->
+<style>
+@font-face { font-family: "Anton"; src: url("../assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; }
+@font-face { font-family: "Space Grotesk"; src: url("../assets/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Space Mono"; src: url("../assets/fonts/space-mono-latin-400-normal.woff2") format("woff2"); }
+
+:root {
+  --asfalto: #0d0d0e;
+  --papel: #f2ece2;
+  --tinta: #141414;
+  --giz: #a39c92;
+  --giz-papel: #5f594f;
+  --laranja: #ff5b1f;
+  --laranja-escuro: #b83f0d;
+  --f-display: "Anton", Impact, sans-serif;
+  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-sans: "Space Grotesk", Arial, sans-serif;
+  --f-mono: "Space Mono", monospace;
+  --grao: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #444; }
+img, svg { display: block; }
+em { font-style: italic; }
+
+/* ---------- peças em comum ---------- */
+.peca { position: relative; overflow: hidden; font-family: var(--f-sans); }
+.grao { position: absolute; inset: 0; background-image: var(--grao); opacity: 0.09; pointer-events: none; z-index: 20; }
+.poste {
+  position: relative; display: inline-block; flex: none; overflow: hidden;
+  background: linear-gradient(45deg, var(--laranja) 25%, var(--papel) 25% 50%, var(--laranja) 50% 75%, var(--papel) 75%) 0 0 / var(--listra) var(--listra);
+}
+.poste::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.35) 40%, rgba(0, 0, 0, 0.25)); }
+.marca { display: flex; align-items: center; }
+.marca__txt { display: flex; flex-direction: column; }
+.marca__sup { font: italic 400 1em/1 var(--f-serif); color: var(--giz); }
+.marca__nome { font: 400 1.7em/0.95 var(--f-display); text-transform: uppercase; letter-spacing: 0.02em; }
+.selo {
+  position: absolute; z-index: 6; border-radius: 50%; background: var(--laranja); color: var(--asfalto);
+  display: grid; place-content: center; text-align: center; transform: rotate(-8deg);
+}
+.selo::before { content: ""; position: absolute; border-radius: 50%; border: 3px dashed rgba(13, 13, 14, 0.45); }
+.selo small { display: block; font: 400 1em/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; }
+.selo b { display: block; font: 400 4.2em/0.9 var(--f-display); font-weight: 400; }
+.selo.is-texto b { font-size: 1.9em; line-height: 0.95; }
+
+/* ---------- stories (1080 × 1920) ---------- */
+.story { width: 1080px; height: 1920px; background: var(--asfalto); color: var(--papel); }
+.story .spray {
+  position: absolute; width: 1500px; height: 1500px; left: -700px; bottom: -560px;
+  background: radial-gradient(closest-side, rgba(255, 91, 31, 0.3), rgba(255, 91, 31, 0.08) 48%, rgba(255, 91, 31, 0) 72%);
+}
+.story .tag {
+  position: absolute; left: -12px; bottom: 26px; z-index: 0;
+  font: 400 340px/1 var(--f-display); text-transform: uppercase; white-space: nowrap; letter-spacing: -0.01em;
+  color: transparent; -webkit-text-stroke: 2px rgba(242, 236, 226, 0.08);
+}
+.story .marca { position: absolute; left: 72px; top: 236px; z-index: 8; gap: 22px; font-size: 32px; }
+.story .marca .poste { --listra: 22px; width: 26px; height: 66px; border-radius: 14px; box-shadow: 0 0 0 3px var(--papel), 0 0 30px rgba(255, 91, 31, 0.4); }
+.story .marca__nome { color: var(--papel); }
+
+/* cartaz colado com a foto */
+.cartaz {
+  position: absolute; left: 150px; top: 372px; width: 780px; z-index: 4;
+  background: var(--papel); color: var(--tinta); padding: 20px 20px 0; border-radius: 4px;
+  transform: rotate(-2.2deg);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.5) inset, 0 60px 90px -30px rgba(0, 0, 0, 0.85);
+}
+.cartaz::before { /* fita adesiva */
+  content: ""; position: absolute; top: -26px; left: 50%; width: 210px; height: 54px; z-index: 3;
+  transform: translateX(-50%) rotate(3deg); background: rgba(236, 226, 205, 0.66); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+.cartaz .foto { position: relative; overflow: hidden; border-radius: 3px; background: #2a2a2c; }
+.cartaz .foto img { width: 100%; height: 100%; object-fit: cover; }
+.cartaz .foto::after { content: ""; position: absolute; inset: 0; background-image: var(--grao); opacity: 0.08; mix-blend-mode: overlay; }
+.cartaz figcaption { padding: 22px 6px 26px; font: italic 400 44px/1 var(--f-serif); }
+.story .selo { right: 64px; top: 318px; width: 236px; height: 236px; font-size: 26px; box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); }
+.story .selo::before { inset: 13px; }
+
+.story .texto { position: absolute; left: 72px; right: 72px; z-index: 5; }
+.sobre { display: flex; align-items: center; gap: 18px; font: 400 26px/1 var(--f-mono); letter-spacing: 0.18em; text-transform: uppercase; color: var(--laranja); }
+.sobre::before { content: ""; width: 44px; height: 3px; background: currentColor; }
+.story .nome { margin-top: 26px; font: 400 132px/0.92 var(--f-display); text-transform: uppercase; letter-spacing: 0.004em; }
+.story .nome em { font: italic 400 1.1em/0.8 var(--f-serif); text-transform: none; color: var(--laranja); }
+.story .desc { margin-top: 28px; max-width: 880px; font: 400 33px/1.38 var(--f-sans); color: #cfc8be; }
+
+.cta { position: absolute; left: 72px; right: 72px; z-index: 5; display: flex; align-items: center; gap: 26px; }
+.cta__txt { font: 400 76px/1 var(--f-display); text-transform: uppercase; color: var(--papel); }
+.cta__txt em { font: italic 400 1.16em/0.8 var(--f-serif); text-transform: none; color: var(--laranja); }
+.cta .seta { width: 92px; height: 92px; flex: none; border-radius: 50%; background: var(--laranja); color: var(--asfalto); display: grid; place-items: center; }
+.cta .seta svg { width: 46px; height: 46px; }
+.cta__sub { position: absolute; left: 0; top: calc(100% + 24px); font: 400 29px/1.3 var(--f-sans); color: var(--giz); white-space: nowrap; }
+
+/* story de lançamento */
+.geral .fundo { position: absolute; inset: 0 0 auto 0; height: 1180px; z-index: 1; overflow: hidden; }
+.geral .fundo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 18%; }
+.geral .fundo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(13, 13, 14, 0.62) 0%, rgba(13, 13, 14, 0.12) 16%, rgba(13, 13, 14, 0.42) 36%, rgba(13, 13, 14, 0.9) 62%, var(--asfalto) 92%);
+}
+.geral .selo { right: 72px; top: 330px; width: 210px; height: 210px; font-size: 22px; }
+.geral .selo::before { inset: 12px; }
+.geral .selo b { font-size: 3.9em; }
+.geral .texto { top: 540px; }
+.geral .titulo { margin-top: 26px; font: 400 156px/0.88 var(--f-display); text-transform: uppercase; }
+.geral .titulo .l { display: block; white-space: nowrap; }
+.geral .titulo em { display: block; font: italic 400 1.16em/1 var(--f-serif); text-transform: none; color: var(--laranja); margin: -0.02em 0 -0.04em; }
+
+/* tabela em papel de comanda */
+.tabela {
+  position: absolute; z-index: 6; background: var(--papel); color: var(--tinta); font-family: var(--f-mono);
+  box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.85);
+}
+.tabela::after { /* serrilhado */
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--dente) * -1 + 1px); height: var(--dente);
+  background:
+    linear-gradient(135deg, var(--papel) 50%, transparent 50%) 0 0 / var(--dente) var(--dente) repeat-x,
+    linear-gradient(-135deg, var(--papel) 50%, transparent 50%) 0 0 / var(--dente) var(--dente) repeat-x;
+}
+.tabela__cab { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px dashed rgba(20, 20, 20, 0.28); text-transform: uppercase; letter-spacing: 0.14em; }
+.tabela__cab b { font-weight: 400; }
+.tabela__cab span { color: var(--giz-papel); }
+.tabela ul { list-style: none; }
+.tabela li { display: flex; align-items: baseline; gap: 0.5em; }
+.tabela li .n { white-space: nowrap; }
+.tabela li .pontos { flex: 1; border-bottom: 2px dotted rgba(20, 20, 20, 0.35); transform: translateY(-0.3em); }
+.tabela li .v { font: 400 1.5em/1 var(--f-display); white-space: nowrap; }
+.tabela li .v small { font: 400 0.5em/1 var(--f-mono); margin-right: 0.3em; letter-spacing: 0.08em; }
+.tabela li .v.is-texto { font: italic 400 1.25em/1 var(--f-serif); color: var(--laranja-escuro); }
+.tabela__pe { border-top: 2px dashed rgba(20, 20, 20, 0.28); color: var(--giz-papel); letter-spacing: 0.04em; }
+.listras { height: 12px; background: repeating-linear-gradient(-45deg, var(--laranja) 0 10px, var(--papel) 10px 20px); }
+
+.geral .tabela { --dente: 26px; left: 120px; width: 840px; top: 1130px; padding: 30px 40px 30px; font-size: 27px; transform: rotate(-1.6deg); }
+.geral .tabela::before { content: ""; position: absolute; top: -24px; left: 50%; width: 200px; height: 50px; transform: translateX(-50%) rotate(-3deg); background: rgba(236, 226, 205, 0.66); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); z-index: 2; }
+.geral .tabela__cab { font-size: 22px; padding-bottom: 18px; margin-bottom: 10px; }
+.geral .tabela li { padding: 9px 0; }
+.geral .tabela__pe { font-size: 20px; padding-top: 18px; margin-top: 10px; }
+
+/* ---------- cartaz de balcão (A5) ---------- */
+@page { size: 148mm 210mm; margin: 0; }
+@media print { html, body { background: #fff; } }
+.cartaz-a5 { width: 148mm; height: 210mm; background: #fff; color: var(--tinta); padding: 11mm 12mm 10mm; display: flex; flex-direction: column; }
+.cartaz-a5 .topo { display: flex; justify-content: space-between; align-items: center; }
+.cartaz-a5 .marca { gap: 3mm; font-size: 3.6mm; }
+.cartaz-a5 .marca .poste { --listra: 3.2mm; width: 3.6mm; height: 9.4mm; border-radius: 2mm; box-shadow: 0 0 0 0.5mm var(--tinta); }
+.cartaz-a5 .marca__sup { color: var(--giz-papel); }
+.cartaz-a5 .cidade { font: 400 2.5mm/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--giz-papel); }
+.cartaz-a5 .titulo { margin-top: 6.5mm; font: 400 14.2mm/0.88 var(--f-display); text-transform: uppercase; letter-spacing: 0.004em; }
+.cartaz-a5 .titulo .l { display: block; }
+.cartaz-a5 .titulo em { display: block; font: italic 400 1.14em/1 var(--f-serif); text-transform: none; color: var(--laranja-escuro); margin: -0.03em 0 0.1em; }
+.cartaz-a5 .meio { display: grid; grid-template-columns: 56mm 1fr; gap: 7mm; align-items: center; margin-top: 6.5mm; }
+.mira { position: relative; width: 56mm; height: 56mm; padding: 3.2mm; }
+.mira i { position: absolute; width: 9mm; height: 9mm; border: 0 solid var(--laranja); }
+.mira i:nth-child(1) { left: 0; top: 0; border-width: 1.2mm 0 0 1.2mm; border-top-left-radius: 2mm; }
+.mira i:nth-child(2) { right: 0; top: 0; border-width: 1.2mm 1.2mm 0 0; border-top-right-radius: 2mm; }
+.mira i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 1.2mm 1.2mm; border-bottom-left-radius: 2mm; }
+.mira i:nth-child(4) { right: 0; bottom: 0; border-width: 0 1.2mm 1.2mm 0; border-bottom-right-radius: 2mm; }
+.mira svg { width: 100%; height: 100%; }
+.passos { list-style: none; counter-reset: p; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 7mm 1fr; gap: 1.5mm; align-items: baseline; font: 400 3.4mm/1.3 var(--f-sans); padding: 1.9mm 0; border-top: 0.3mm solid rgba(20, 20, 20, 0.16); }
+.passos li:first-child { border-top: 0; }
+.passos li::before { content: counter(p, decimal-leading-zero); font: 400 2.6mm/1 var(--f-mono); color: var(--laranja-escuro); letter-spacing: 0.1em; }
+.passos b { font-weight: 600; }
+.cartaz-a5 .tabela { --dente: 3mm; position: relative; margin-top: 7mm; padding: 4mm 5mm 3.4mm; font-size: 3.1mm; box-shadow: none; border: 0.3mm solid rgba(20, 20, 20, 0.12); border-bottom: 0; }
+.cartaz-a5 .tabela::after { bottom: -2.7mm; }
+.cartaz-a5 .tabela__cab { font-size: 2.6mm; padding-bottom: 2.4mm; margin-bottom: 1mm; }
+.cartaz-a5 .tabela li { padding: 1.15mm 0; }
+.cartaz-a5 .tabela li .v { font-size: 1.45em; }
+.cartaz-a5 .rodape { margin-top: auto; padding-top: 4mm; display: flex; justify-content: space-between; gap: 4mm; font: 400 2.5mm/1.45 var(--f-mono); letter-spacing: 0.06em; color: var(--giz-papel); }
+.cartaz-a5 .rodape b { display: block; font-weight: 400; color: var(--tinta); }
+.cartaz-a5 .rodape .dir { text-align: right; }
+</style>
+</head>
+<body>
+<main id="peca" class="peca"></main>
+
+<script src="../assets/js/config.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.SANTELES || {};
+  var q = new URLSearchParams(location.search);
+  var peca = q.get("peca") || "story";
+  var site = q.get("site") || "";
+  var el = document.getElementById("peca");
+  var servicos = (C.servicos || []).filter(function (s) { return s && s.id && s.nome; });
+
+  // recorte de cada foto dentro do cartaz (o que importa aparecer)
+  var RECORTE = { corte: "42% 20%", freestyle: "50% 42%", pigmentacao: "50% 40%", luzes: "50% 30%", nevou: "50% 32%" };
+
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function numero(n) { return String(n).replace(".", ","); }
+  function dois(n) { return (n < 10 ? "0" : "") + n; }
+  var SETA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
+  var MARCA = '<div class="marca"><span class="poste"></span><span class="marca__txt"><span class="marca__sup">barbearia</span><span class="marca__nome">Santeles</span></span></div>';
+
+  function seloHTML(s) {
+    if (s.preco == null) return '<p class="selo is-texto"><small>valor</small><b>Sob<br>consulta</b></p>';
+    return '<p class="selo"><small>R$</small><b>' + numero(s.preco) + "</b></p>";
+  }
+
+  function tabelaHTML(pe) {
+    var linhas = servicos.map(function (s) {
+      var v = s.preco == null ? '<span class="v is-texto">sob consulta</span>' : '<span class="v"><small>R$</small>' + numero(s.preco) + "</span>";
+      return '<li><span class="n">' + esc(s.nome) + '</span><span class="pontos"></span>' + v + "</li>";
+    }).join("");
+    return '<div class="tabela"><div class="tabela__cab"><b>Tabela de estilos</b><span>Santeles</span></div><ul>' + linhas + "</ul>" +
+      (pe ? '<p class="tabela__pe">' + esc(pe) + "</p>" : "") + "</div>";
+  }
+
+  /* --- story de um estilo --- */
+  function story(id) {
+    var i = 0, s = null;
+    servicos.forEach(function (x, k) { if (x.id === id) { s = x; i = k; } });
+    if (!s) throw new Error("estilo não encontrado: " + id);
+    var foto = s.foto || s.thumb || "corte";
+    var nome = esc(s.nome).replace(/ \+ /g, ' <em>+</em> ');
+    el.className = "peca story";
+    el.innerHTML =
+      '<div class="spray"></div><div class="tag">Santeles</div>' + MARCA +
+      '<figure class="cartaz"><div class="foto" style="height:540px"><img src="../assets/img/' + foto + '.jpg" style="object-position:' + (RECORTE[foto] || "50% 40%") + '" alt=""></div>' +
+      "<figcaption>" + esc(s.resumo || s.nome) + ".</figcaption></figure>" +
+      seloHTML(s) +
+      '<section class="texto"><p class="sobre">Estilo Nº ' + dois(i + 1) + '</p><h1 class="nome">' + nome + '</h1><p class="desc">' + esc(s.descricao) + "</p></section>" +
+      '<footer class="cta"><p class="cta__txt">Agende pelo <em>link</em></p><span class="seta">' + SETA + '</span><p class="cta__sub">Escolha o dia e a hora · o pedido chega no WhatsApp</p></footer>' +
+      '<div class="grao"></div>';
+    // Depois das fontes: o texto começa logo abaixo do cartaz e a chamada fica acima da área
+    // do adesivo de link. Se o nome ocupar duas linhas e o texto não couber, a foto encolhe.
+    return function () {
+      var cartaz = el.querySelector(".cartaz"), texto = el.querySelector(".texto"), caixaFoto = el.querySelector(".foto");
+      // a moldura segue a proporção da foto (até 540 px de altura), então trocar a foto não exige mexer aqui
+      var im = caixaFoto.querySelector("img");
+      var alturaFoto = Math.min(Math.round(caixaFoto.clientWidth * im.naturalHeight / im.naturalWidth), 540);
+      caixaFoto.style.height = alturaFoto + "px";
+      function acomodar() {
+        texto.style.top = cartaz.offsetTop + cartaz.offsetHeight + 64 + "px";
+        return texto.offsetTop + texto.offsetHeight - 1404;
+      }
+      var sobra = acomodar();
+      if (sobra > 0) { caixaFoto.style.height = alturaFoto - sobra + "px"; acomodar(); }
+      var cta = el.querySelector(".cta");
+      cta.style.top = Math.max(1468, texto.offsetTop + texto.offsetHeight + 64) + "px";
+      areaSegura(cta.offsetTop + cta.offsetHeight + 70);
+    };
+  }
+
+  // no story, a chamada não pode cair sob a barra de resposta do Instagram (últimos ~250 px)
+  function areaSegura(fundo) {
+    if (fundo > 1670) throw new Error("a chamada passou da área segura do story (" + fundo + " px)");
+  }
+
+  /* --- story de lançamento --- */
+  function geral() {
+    var corte = servicos.filter(function (x) { return x.id === "corte"; })[0];
+    el.className = "peca story geral";
+    el.innerHTML =
+      '<div class="fundo"><img src="../assets/img/corte.jpg" alt=""></div>' +
+      '<div class="spray"></div>' + MARCA +
+      (corte && corte.preco != null ? '<p class="selo"><small>Corte</small><b>R$ ' + numero(corte.preco) + "</b></p>" : "") +
+      '<section class="texto"><p class="sobre">Novidade · agendamento pelo site</p>' +
+      '<h1 class="titulo"><span class="l">Corte na</span><em>régua,</em><span class="l">hora marcada.</span></h1></section>' +
+      tabelaHTML("") +
+      '<footer class="cta"><p class="cta__txt">Agende pelo <em>link</em></p><span class="seta">' + SETA + "</span></footer>" +
+      '<div class="grao"></div>';
+    return function () {
+      // o título encolhe até "hora marcada." caber numa linha (medido já com a fonte certa)
+      var titulo = el.querySelector(".titulo"), texto = el.querySelector(".texto");
+      var maior = Math.max.apply(null, Array.prototype.map.call(titulo.querySelectorAll(".l"), function (l) {
+        var r = document.createRange(); r.selectNodeContents(l); return r.getBoundingClientRect().width;
+      }));
+      titulo.style.fontSize = Math.min(138, Math.floor(156 * texto.clientWidth / maior) - 1) + "px";
+      var tabela = el.querySelector(".tabela"), cta = el.querySelector(".cta");
+      tabela.style.top = texto.offsetTop + texto.offsetHeight + 56 + "px";
+      cta.style.top = tabela.offsetTop + tabela.offsetHeight + 70 + "px";
+      areaSegura(cta.offsetTop + cta.offsetHeight);
+    };
+  }
+
+  /* --- cartaz de balcão com QR --- */
+  function cartazA5() {
+    if (!site) throw new Error("falta o endereço do site (?site=)");
+    var url = site + "?utm_source=balcao&utm_medium=qr#agendar";
+    var qr = window.qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    var n = qr.getModuleCount(), m = 2, d = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+    var qrSvg = '<svg viewBox="0 0 ' + (n + m * 2) + " " + (n + m * 2) + '" shape-rendering="crispEdges" role="img" aria-label="QR code do agendamento"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#141414"/></svg>';
+    var e = C.endereco || {};
+    el.className = "peca cartaz-a5";
+    el.setAttribute("data-url", url);
+    el.innerHTML =
+      '<div class="topo">' + MARCA + '<span class="cidade">' + esc(e.cidade) + " – " + esc(e.uf) + "</span></div>" +
+      '<h1 class="titulo"><span class="l">Agende o</span><em>próximo corte</em><span class="l">pelo celular.</span></h1>' +
+      '<div class="meio"><div class="mira"><i></i><i></i><i></i><i></i>' + qrSvg + "</div>" +
+      '<ol class="passos"><li><span><b>Aponte a câmera</b> para o código.</span></li><li><span><b>Escolha</b> o estilo, o dia e a hora.</span></li><li><span><b>Envie</b> o pedido pelo WhatsApp.</span></li><li><span>A barbearia <b>confirma</b> por lá.</span></li></ol></div>' +
+      tabelaHTML("") +
+      '<div class="rodape"><span><b>' + esc(e.rua) + "</b>" + esc(e.bairro) + "</span>" +
+      '<span class="dir"><b>WhatsApp ' + esc(C.whatsappExibicao) + "</b>@" + esc(C.instagram) + "</span></div>";
+  }
+
+  function falha(erro) {
+    document.body.setAttribute("data-erro", erro && erro.message ? erro.message : String(erro));
+  }
+
+  var ajustar = null;
+  try {
+    if (peca === "geral") ajustar = geral();
+    else if (peca === "cartaz") cartazA5();
+    else ajustar = story(q.get("servico") || "corte");
+  } catch (erro) {
+    falha(erro);
+    throw erro;
+  }
+
+  // espera as quatro fontes e as fotos, ajusta as posições e avisa o gerar.js
+  var fontes = ["400 100px Anton", 'italic 400 100px "Instrument Serif"', '400 30px "Space Grotesk"', '600 30px "Space Grotesk"', '400 30px "Space Mono"'];
+  var imgs = Array.prototype.slice.call(document.images);
+  Promise.all(fontes.map(function (f) { return document.fonts.load(f); }).concat(imgs.map(function (im) {
+    return im.complete ? Promise.resolve() : new Promise(function (ok) { im.onload = im.onerror = ok; });
+  }))).then(function () {
+    if (imgs.some(function (im) { return !im.naturalWidth; })) throw new Error("foto não carregou");
+    var faltando = fontes.filter(function (f) { return !document.fonts.check(f); });
+    if (faltando.length) throw new Error("fonte não carregou: " + faltando.join(", "));
+    if (ajustar) ajustar();
+    document.body.setAttribute("data-pronto", "1");
+  }).catch(falha);
+})();
+</script>
+</body>
+</html>
