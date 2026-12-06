@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <pattern id="listras" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="12" height="12" fill="#F2ECE2"/>
+      <rect width="6" height="12" fill="#FF5B1F"/>
+    </pattern>
+    <linearGradient id="luz" x1="0" x2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".35"/>
+      <stop offset=".42" stop-color="#fff" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#0D0D0E"/>
+  <rect x="22" y="9" width="20" height="46" rx="10" fill="url(#listras)"/>
+  <rect x="22" y="9" width="20" height="46" rx="10" fill="url(#luz)"/>
+  <rect x="22" y="9" width="20" height="46" rx="10" fill="none" stroke="#F2ECE2" stroke-width="2.5"/>
+</svg>

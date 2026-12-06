@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kauandiass18-sudo.github.io/Claude-project/santeles/sitemap.xml

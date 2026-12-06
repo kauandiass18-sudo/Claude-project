@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <script>
+    (function (d) {
+      var h = d.documentElement;
+      h.classList.add("js");
+      try {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) h.classList.add("anim");
+      } catch (e) {}
+      // Se as animações não carregarem a tempo, a página aparece completa sem elas.
+      setTimeout(function () { if (!window.__santelesPronto) h.classList.remove("anim"); }, 4000);
+    })(document);
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Barbearia Santeles · Agende seu corte pelo WhatsApp · Faxinal dos Guedes</title>
+  <meta name="description" content="Escolha o estilo, o dia e o horário e agende pelo WhatsApp. Corte R$ 35, corte + freestyle e corte + pigmentação R$ 50, luzes + corte R$ 150 e nevou completo. Rua São Pedro, Casa 2, São Cristóvão, Faxinal dos Guedes – SC.">
+  <meta name="theme-color" content="#0D0D0E">
+  <link rel="canonical" href="https://kauandiass18-sudo.github.io/Claude-project/santeles/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Barbearia Santeles">
+  <meta property="og:title" content="Barbearia Santeles · Corte na régua, hora marcada">
+  <meta property="og:description" content="Escolha o estilo, o dia e o horário e agende pelo WhatsApp. Faxinal dos Guedes – SC.">
+  <meta property="og:url" content="https://kauandiass18-sudo.github.io/Claude-project/santeles/">
+  <meta property="og:image" content="https://kauandiass18-sudo.github.io/Claude-project/santeles/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Barbearia Santeles: corte na régua, hora marcada.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HairSalon",
+    "name": "Barbearia Santeles",
+    "url": "https://kauandiass18-sudo.github.io/Claude-project/santeles/",
+    "image": "https://kauandiass18-sudo.github.io/Claude-project/santeles/assets/img/og-image.jpg",
+    "telephone": "+55 49 99935-8455",
+    "priceRange": "R$ 35 – R$ 150",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua São Pedro, Casa 2 – Bairro São Cristóvão",
+      "addressLocality": "Faxinal dos Guedes",
+      "addressRegion": "SC",
+      "addressCountry": "BR"
+    },
+    "sameAs": ["https://www.instagram.com/barbearia_santeles/"]
+  }
+  </script>
+</head>
+<body>
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-rota" viewBox="0 0 24 24"><path d="M3 11 22 2l-9 19-2-8-8-2z"/></symbol>
+    <symbol id="i-arroba" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-tesoura" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  </svg>
+
+  <a class="pular" href="#agendar">Pular para o agendamento</a>
+  <div class="progresso" aria-hidden="true"><span data-progresso></span></div>
+
+  <header class="nav" data-nav>
+    <a class="marca" href="#topo" aria-label="Barbearia Santeles, voltar ao início">
+      <span class="poste" aria-hidden="true"></span>
+      <span class="marca__txt" aria-hidden="true"><span class="marca__sup">barbearia</span><span class="marca__nome">Santeles</span></span>
+    </a>
+    <nav class="nav__links" aria-label="Seções da página">
+      <a href="#estilos">Estilos e preços</a>
+      <a href="#agendar">Agendar</a>
+      <a href="#casa">Onde fica</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <a class="btn btn--laranja btn--p nav__cta" href="#agendar">Agendar <svg class="i" aria-hidden="true"><use href="#i-seta" xlink:href="#i-seta"/></svg></a>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. HERO ---------------------------------------------------------- -->
+    <section class="hero" id="topo" aria-labelledby="hero-titulo" data-zona="hero">
+      <div class="hero__fundo" aria-hidden="true">
+        <span class="hero__spray"></span>
+        <span class="hero__tag">Santeles</span>
+      </div>
+
+      <figure class="hero__foto">
+        <div class="hero__moldura">
+          <picture>
+            <source type="image/webp" srcset="assets/img/corte.webp">
+            <img src="assets/img/corte.jpg" width="620" height="827" alt="Cliente de perfil com degradê nas laterais, cabelo longo penteado para trás e barba alinhada" fetchpriority="high">
+          </picture>
+          <span class="navalha" aria-hidden="true"></span>
+        </div>
+        <figcaption class="hero__legenda"><span>Nº 01</span> Degradê com topo longo</figcaption>
+        <p class="selo" aria-hidden="true"><span>Corte</span><b data-preco-de="corte">R$ 35</b></p>
+      </figure>
+
+      <div class="hero__texto">
+        <p class="sobretitulo" data-in><span><span class="hero__marca">Barbearia Santeles <span aria-hidden="true">·</span> </span>Faxinal dos Guedes – SC</span></p>
+        <h1 class="hero__titulo" id="hero-titulo">
+          <span class="linha"><span>Corte na</span></span>
+          <span class="linha linha--serif"><span><em>régua,</em><svg class="risco" viewBox="0 0 300 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 6H297" pathLength="1"/></svg></span></span>
+          <span class="linha"><span>hora marcada.</span></span>
+        </h1>
+        <p class="hero__lead" data-in>Escolha o estilo, o dia e a hora. A confirmação vem pelo WhatsApp.</p>
+        <div class="hero__acoes" data-in>
+          <a class="btn btn--laranja btn--g" href="#agendar" data-ima>Agendar meu horário <svg class="i" aria-hidden="true"><use href="#i-seta" xlink:href="#i-seta"/></svg></a>
+          <a class="btn btn--linha btn--g" href="#estilos">Ver estilos e preços</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 2. FITA ---------------------------------------------------------- -->
+    <div class="fita-wrap" aria-hidden="true">
+      <div class="fita">
+        <div class="fita__trilho">
+          <div class="fita__grupo">
+            <span>Agende pelo WhatsApp</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Corte na régua</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Freestyle</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Pigmentação</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Luzes</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Nevou</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Degradê</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+          </div>
+          <div class="fita__grupo">
+            <span>Agende pelo WhatsApp</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Corte na régua</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Freestyle</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Pigmentação</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Luzes</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Nevou</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+            <span>Degradê</span><svg class="i"><use href="#i-tesoura" xlink:href="#i-tesoura"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MANIFESTO ----------------------------------------------------- -->
+    <section class="manifesto" id="manifesto" aria-label="Como é agendar na Santeles">
+      <p class="manifesto__txt" data-manifesto>Sem <em>fila</em> na porta. Você marca a hora e chega pra sentar na <em>cadeira.</em></p>
+    </section>
+
+    <!-- 4. ESTILOS E PREÇOS ---------------------------------------------- -->
+    <section class="estilos" id="estilos" aria-labelledby="estilos-titulo">
+      <div class="estilos__palco">
+        <header class="estilos__cab">
+          <p class="sobretitulo">Estilos &amp; preços</p>
+          <h2 class="titulo" id="estilos-titulo" data-titulo>Qual vai ser <em>hoje?</em></h2>
+          <p class="estilos__dica" aria-hidden="true"><span class="estilos__dica-toque">Arraste para o lado</span><span class="estilos__dica-rola">Role para ver todos</span> <svg class="i"><use href="#i-seta" xlink:href="#i-seta"/></svg></p>
+        </header>
+        <div class="estilos__janela" data-janela>
+          <ul class="estilos__trilho" data-estilos aria-label="Estilos da casa">
+            <!-- cards montados pelo assets/js/app.js a partir do config.js -->
+          </ul>
+        </div>
+        <div class="estilos__barra" aria-hidden="true"><span data-barra></span></div>
+      </div>
+      <noscript>
+        <p class="noscript">Para ver os estilos e agendar, ative o JavaScript ou chame no WhatsApp: <a href="https://wa.me/5549999358455">(49) 99935-8455</a>.</p>
+      </noscript>
+    </section>
+
+    <!-- 5. AGENDAMENTO --------------------------------------------------- -->
+    <section class="agendar" id="agendar" aria-labelledby="agendar-titulo" data-zona="agendar">
+      <div class="caixa">
+        <header class="agendar__cab">
+          <p class="sobretitulo">Agendamento</p>
+          <h2 class="titulo" id="agendar-titulo" data-titulo>Seu horário em <em>um minuto.</em></h2>
+        </header>
+
+        <noscript>
+          <p class="noscript noscript--agenda">Para montar o pedido aqui, ative o JavaScript do navegador. Ou chame direto no WhatsApp: <a href="https://wa.me/5549999358455">(49) 99935-8455</a>.</p>
+        </noscript>
+        <form class="agenda" data-agenda novalidate>
+          <div class="agenda__passos">
+            <fieldset class="passo" data-passo="servico">
+              <legend class="passo__titulo"><span class="passo__n">01</span> Escolha o estilo</legend>
+              <div class="servicos" data-servicos></div>
+            </fieldset>
+
+            <fieldset class="passo" data-passo="dia">
+              <legend class="passo__titulo"><span class="passo__n">02</span> Escolha o dia</legend>
+              <div class="dias" data-dias data-lenis-prevent></div>
+            </fieldset>
+
+            <fieldset class="passo" data-passo="hora">
+              <legend class="passo__titulo"><span class="passo__n">03</span> Horário de preferência</legend>
+              <div class="horas" data-horas>
+                <p class="horas__vazio">Escolha o dia para ver os horários.</p>
+              </div>
+            </fieldset>
+
+            <div class="passo" data-passo="nome">
+              <label class="passo__titulo" for="nome"><span class="passo__n">04</span> Seu nome</label>
+              <input class="campo" id="nome" name="nome" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="send" maxlength="40" placeholder="Como podemos te chamar?" required>
+              <details class="obs">
+                <summary><svg class="i" aria-hidden="true"><use href="#i-mais" xlink:href="#i-mais"/></svg> Quer deixar uma observação?</summary>
+                <label class="sr-only" for="obs">Observação</label>
+                <textarea class="campo" id="obs" name="obs" rows="3" maxlength="200" placeholder="Ex.: tenho foto de referência, quero manter o comprimento em cima…" data-lenis-prevent></textarea>
+              </details>
+            </div>
+          </div>
+
+          <aside class="comanda" aria-labelledby="comanda-titulo">
+            <div class="comanda__papel" data-comanda>
+              <header class="comanda__topo">
+                <p class="comanda__marca" id="comanda-titulo">Barbearia Santeles</p>
+                <p class="comanda__sub"><span>Comanda</span><span data-hoje></span></p>
+              </header>
+              <dl class="comanda__linhas">
+                <div><dt>Estilo</dt><dd class="is-vazio" data-c="servico">—</dd></div>
+                <div><dt>Dia</dt><dd class="is-vazio" data-c="dia">—</dd></div>
+                <div><dt>Horário</dt><dd class="is-vazio" data-c="hora">—</dd></div>
+                <div><dt>Cliente</dt><dd class="is-vazio" data-c="nome">—</dd></div>
+              </dl>
+              <div class="comanda__total"><span>Total</span><strong data-c="total">R$ 0</strong><span class="carimbo" aria-hidden="true">Tudo certo</span></div>
+              <p class="comanda__aviso" data-aviso aria-live="polite">Faltam o estilo, o dia, o horário e seu nome.</p>
+              <a class="btn btn--laranja btn--g btn--bloco comanda__enviar" data-enviar href="#agendar" target="_blank" rel="noopener">
+                <svg class="i" aria-hidden="true"><use href="#i-msg" xlink:href="#i-msg"/></svg> Enviar pelo WhatsApp
+              </a>
+              <p class="comanda__nota">O horário fica garantido quando a barbearia confirmar.</p>
+              <div class="comanda__listras" aria-hidden="true"></div>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- 6. DEPOIMENTOS (só aparece se houver depoimentos reais no config.js) -->
+    <section class="depoimentos" id="depoimentos" aria-labelledby="depoimentos-titulo" data-depoimentos hidden>
+      <div class="caixa">
+        <p class="sobretitulo">Quem já sentou na cadeira</p>
+        <h2 class="titulo" id="depoimentos-titulo">Palavra de <em>cliente.</em></h2>
+        <ul class="depoimentos__lista" data-depoimentos-lista></ul>
+      </div>
+    </section>
+
+    <!-- 7. A CASA / ONDE FICA ------------------------------------------- -->
+    <section class="casa" id="casa" aria-labelledby="casa-titulo">
+      <div class="caixa casa__grade">
+        <figure class="impresso">
+          <picture>
+            <source type="image/webp" srcset="assets/img/barbeiro.webp">
+            <img src="assets/img/barbeiro.jpg" width="828" height="512" loading="lazy" decoding="async" alt="O barbeiro da Santeles sorrindo e fazendo joinha dentro da barbearia, com a bancada e o espelho ao fundo">
+          </picture>
+          <figcaption>Quem te recebe na cadeira.</figcaption>
+        </figure>
+
+        <div class="casa__texto">
+          <p class="sobretitulo">A casa</p>
+          <h2 class="titulo" id="casa-titulo" data-titulo><em>Perto</em> de casa. Longe do comum.</h2>
+
+          <address class="placa">
+            <span class="placa__rua">
+              <span class="placa__tipo">Rua</span>
+              <strong data-end="rua-nome">São Pedro</strong>
+              <span class="placa__bairro" data-end="bairro">Bairro São Cristóvão</span>
+            </span>
+            <span class="placa__num"><span>Casa</span><strong>2</strong></span>
+          </address>
+          <p class="casa__cidade" data-end="cidade">Faxinal dos Guedes – SC</p>
+
+          <div class="casa__acoes">
+            <a class="btn btn--escuro" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20S%C3%A3o%20Pedro%202%2C%20S%C3%A3o%20Crist%C3%B3v%C3%A3o%2C%20Faxinal%20dos%20Guedes%20-%20SC" target="_blank" rel="noopener" data-mapa><svg class="i" aria-hidden="true"><use href="#i-rota" xlink:href="#i-rota"/></svg> Como chegar</a>
+            <a class="btn btn--contorno" href="https://wa.me/5549999358455" target="_blank" rel="noopener" data-wa><svg class="i" aria-hidden="true"><use href="#i-msg" xlink:href="#i-msg"/></svg> <span data-tel>(49) 99935-8455</span></a>
+            <a class="btn btn--contorno" href="https://www.instagram.com/barbearia_santeles/" target="_blank" rel="noopener" data-ig><svg class="i" aria-hidden="true"><use href="#i-arroba" xlink:href="#i-arroba"/></svg> <span data-ig-nome>barbearia_santeles</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. DÚVIDAS ------------------------------------------------------- -->
+    <section class="duvidas" id="duvidas" aria-labelledby="duvidas-titulo">
+      <div class="caixa duvidas__grade">
+        <header class="duvidas__cab">
+          <p class="sobretitulo">Dúvidas</p>
+          <h2 class="titulo" id="duvidas-titulo" data-titulo>Antes de <em>sentar</em> na cadeira.</h2>
+        </header>
+        <div class="faq" data-faq>
+          <details class="faq__item">
+            <summary>O horário já fica garantido quando eu envio?<span class="faq__icone" aria-hidden="true"><svg class="i"><use href="#i-mais" xlink:href="#i-mais"/></svg></span></summary>
+            <div class="faq__resp"><p>Ele fica garantido quando a barbearia confirmar. Se aquele horário já estiver ocupado, vocês combinam outro ali mesmo, na conversa.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Quanto custa o nevou completo?<span class="faq__icone" aria-hidden="true"><svg class="i"><use href="#i-mais" xlink:href="#i-mais"/></svg></span></summary>
+            <div class="faq__resp"><p>O valor do nevou é combinado pelo WhatsApp. Se puder, mande uma foto de como está o seu cabelo hoje: ajuda a acertar tudo antes.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Preciso remarcar. E agora?<span class="faq__icone" aria-hidden="true"><svg class="i"><use href="#i-mais" xlink:href="#i-mais"/></svg></span></summary>
+            <div class="faq__resp"><p>É só avisar na mesma conversa do WhatsApp, de preferência com antecedência, pra liberar o horário pra outra pessoa.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. CTA FINAL ----------------------------------------------------- -->
+    <section class="final" aria-labelledby="final-titulo" data-zona="final">
+      <div class="final__fundo" aria-hidden="true"><span>Visual renovado e no estilo · Visual renovado e no estilo ·</span></div>
+      <div class="caixa final__conteudo">
+        <h2 class="final__titulo" id="final-titulo" data-titulo>Bora renovar o <em>visual?</em></h2>
+        <div class="final__acoes">
+          <a class="btn btn--escuro btn--g" href="#agendar" data-ima>Agendar meu horário <svg class="i" aria-hidden="true"><use href="#i-seta" xlink:href="#i-seta"/></svg></a>
+          <a class="final__wa" href="https://wa.me/5549999358455" target="_blank" rel="noopener" data-wa>ou chame no WhatsApp: <b data-tel>(49) 99935-8455</b></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape" data-zona="rodape">
+    <div class="caixa rodape__grade">
+      <a class="marca" href="#topo" aria-label="Barbearia Santeles, voltar ao início">
+        <span class="poste" aria-hidden="true"></span>
+        <span class="marca__txt" aria-hidden="true"><span class="marca__sup">barbearia</span><span class="marca__nome">Santeles</span></span>
+      </a>
+      <address class="rodape__end">
+        Rua São Pedro, Casa 2<br>
+        Bairro São Cristóvão<br>
+        Faxinal dos Guedes – SC
+      </address>
+      <ul class="rodape__links">
+        <li><a href="https://wa.me/5549999358455" target="_blank" rel="noopener" data-wa>WhatsApp <span data-tel>(49) 99935-8455</span></a></li>
+        <li><a href="https://www.instagram.com/barbearia_santeles/" target="_blank" rel="noopener" data-ig>Instagram @<span data-ig-nome>barbearia_santeles</span></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20S%C3%A3o%20Pedro%202%2C%20S%C3%A3o%20Crist%C3%B3v%C3%A3o%2C%20Faxinal%20dos%20Guedes%20-%20SC" target="_blank" rel="noopener" data-mapa>Como chegar</a></li>
+      </ul>
+    </div>
+    <div class="caixa rodape__base">
+      <p>Valores sujeitos a alteração.</p>
+      <p>© <span data-ano>2026</span> Barbearia Santeles</p>
+    </div>
+  </footer>
+
+  <div class="dock" data-dock>
+    <a class="btn btn--laranja dock__agendar" href="#agendar">Agendar horário <svg class="i" aria-hidden="true"><use href="#i-seta" xlink:href="#i-seta"/></svg></a>
+    <a class="dock__wa" href="https://wa.me/5549999358455" target="_blank" rel="noopener" data-wa aria-label="Chamar no WhatsApp"><svg class="i" aria-hidden="true"><use href="#i-msg" xlink:href="#i-msg"/></svg></a>
+  </div>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/vendor/gsap.min.js"></script>
+  <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+  <script src="assets/js/vendor/lenis.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
