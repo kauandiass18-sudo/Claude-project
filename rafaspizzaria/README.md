@@ -12,24 +12,26 @@ Prévia em arquivo único, que abre com dois cliques e sem internet:
 
 ## Conceito: "Forno aceso"
 
-- Fundo escuro e quente, com brasas subindo no topo, "RAFA'S" gigante vazado
-  e grão de filme por cima.
+- **Duas cores só: carvão e vermelho**, as duas cores principais da logo.
+  O carvão é a noite (o forno só acende às 19h); o vermelho é o fogo. O site
+  alterna entre as duas: topo, montador e rodapé no carvão; cardápio e
+  horário no vermelho.
+- No topo, brasas subindo, "RAFA'S" gigante vazado e a pizza girando.
 - Efeito principal: **a pizza que se abre**. Conforme a pessoa rola a página,
   a pizza é cortada em 8, cresce de 25 para 35 cm e passa a 12 fatias. Depois
   metade vira brócolis (meio a meio) e a borda acende (borda recheada). Os
-  preços sobem junto, de R$ 35 a + R$ 10.
+  preços aparecem junto, de R$ 35 a + R$ 10.
 - Os 30 sabores têm desenho próprio, feito em código. No montador, a pizza é
-  desenhada fatia por fatia: meio a meio, ⅓, borda e régua de tamanho.
+  desenhada fatia por fatia: meio a meio, ⅓, borda e tamanho.
 
 ## O que o site faz
 
 - Mostra "Forno aceso" ou "Fechado · abre hoje às 19h" pelo horário de
-  Vargeão. O aviso aparece na faixa do topo, no relógio da seção de entrega,
-  no fim da página e na sacola.
-- **Clássicos da casa**: as pizzas com foto, com botão P ou G direto para a
-  sacola.
-- **Cardápio**: abas por categoria, busca por sabor ou ingrediente (sem
-  precisar de acento), preço de P e G e janela do sabor com tamanho e borda.
+  Vargeão: no topo, no cabeçalho (ao rolar), na seção de horário, no fim da
+  página e na sacola.
+- **Cardápio**: começa pelos clássicos da casa (as pizzas com foto, com botão
+  P ou G direto para a sacola), depois abas por categoria, busca por sabor ou
+  ingrediente (sem precisar de acento) e a ficha do sabor com tamanho e borda.
 - **Monte a sua**: salgada ou doce, tamanho, até 2 sabores na P e 3 na G,
   borda e observação. O preço é calculado na hora, item por item.
 - **Sacola**: quantidades, entrega ou retirada, bairro com taxa,
@@ -38,6 +40,16 @@ Prévia em arquivo único, que abre com dois cliques e sem internet:
 - **Pedido no WhatsApp**: a mensagem já sai formatada, com itens, sabores,
   borda, subtotal, entrega, total, nome, endereço, referência, pagamento e
   observação.
+
+No celular:
+
+- uma barra fixa no pé da tela chama para "Montar minha pizza"; quando há
+  itens, ela vira "Ver sacola" com a quantidade e o total;
+- as abas e a busca do cardápio ficam presas no topo enquanto a lista passa;
+- no "Monte a sua", a pizza e o preço ficam presos no topo enquanto a pessoa
+  escolhe os sabores;
+- a ficha do sabor abre de baixo para cima, com o botão "Adicionar" sempre à
+  vista.
 
 Regra de preço: vale o preço da categoria mais cara entre os sabores
 escolhidos, + R$ 5 por sabor a mais, + R$ 10 se tiver borda. Exemplo:
@@ -61,14 +73,34 @@ Quase tudo fica em `assets/js/config.js`, com comentários:
 | Promoções | `promocoes` (vazio = a seção não aparece) |
 | Depoimentos | `depoimentos` (só reais, copiados dos feedbacks do Instagram) |
 
-Alguns textos estão escritos direto no `index.html`. Se o horário ou os preços
-mudarem, ajuste também esses pontos (procure por "19h" e "R$"):
+O horário que aparece no relógio, na seção de horário e no rodapé, a forma de
+pagamento e o número de sabores das perguntas frequentes já saem do
+`config.js`. Alguns textos estão escritos direto no `index.html`. Se o horário,
+os dias ou os preços mudarem, ajuste também (procure por "19h", "Quarta" e
+"R$"):
 
-- frase do topo;
-- linha "Qua–Seg 19h às 22h";
-- relógio da seção de entrega;
-- perguntas frequentes;
-- rodapé.
+- frase do topo ("O forno acende às 19h");
+- descrição do link (`meta description` e `og:description`);
+- preços da pizza que se abre (`data-contador`);
+- "+ R$ 10" da borda no montador e na ficha do sabor;
+- dias no rodapé ("Quarta a segunda", "Terça: fechado").
+
+### Cores
+
+As duas cores ficam no começo de `assets/css/style.css`, no `:root`. Todo o
+resto (textos, linhas, botões, brilhos) sai delas:
+
+| Variável | O que é | Hoje |
+|---|---|---|
+| `--a-fundo` | fundo carvão (maior parte do site) | `#110d0b` |
+| `--a-tinta` | texto sobre o carvão | `#f7ece0` |
+| `--a-acento` | destaques sobre o carvão | `#ff5a36` |
+| `--a-botao` | botões principais | `#d63218` |
+| `--b-fundo` | fundo vermelho (cardápio e horário) | `#b42d19` |
+| `--b-tinta` | texto sobre o vermelho | `#fff3e6` |
+
+Os vermelhos foram escurecidos o suficiente para o texto claro ficar legível
+(contraste AA). Se trocar, confira a leitura no celular.
 
 ### Fotos
 

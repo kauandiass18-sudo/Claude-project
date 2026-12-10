@@ -16,6 +16,7 @@
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const G = !reduz && window.gsap && window.ScrollTrigger;
   const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const celular = () => matchMedia('(max-width: 820px)').matches;
   const f = n => Math.round(n * 10) / 10;
   const rad = g => g * Math.PI / 180;
   const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
@@ -437,6 +438,17 @@
     const vals = [C.precos.tradicional.P, C.precos.tradicional.G, C.saborExtra, C.borda.preco];
     cs.forEach((el, i) => { if (vals[i] != null) { el.dataset.contador = vals[i]; el.textContent = vals[i]; } });
   })();
+  // textos que dependem do config: quantos sabores cabem, formas de pagamento
+  const ouLista = a => (a.length > 1 ? `${a.slice(0, -1).join(', ')} ou ${a[a.length - 1]}` : a[0] || '');
+  (() => {
+    const m = C.maxSabores || { P: 2, G: 2 };
+    const qtos = `até ${m.G} sabores na ${C.tamanhos.G.nome.toLowerCase()} e ${m.P} na ${C.tamanhos.P.nome.toLowerCase()}`;
+    $$('[data-leg-sabores]').forEach(el => { el.textContent = `${qtos.charAt(0).toUpperCase() + qtos.slice(1)}.`; });
+    $$('[data-faq-sabores]').forEach(el => { el.textContent = `Dá: ${qtos}. Cada sabor a mais custa ${reais(C.saborExtra)}.`; });
+    const pags = (C.pagamentos || []).map((p, i) => (i && !/^pix$/i.test(p) ? minusc1(p) : p));
+    const dinheiro = (C.pagamentos || []).some(p => normal(p).includes('dinheiro'));
+    $$('[data-faq-pagamento]').forEach(el => { el.textContent = `${ouLista(pags)}.${dinheiro ? ' Se for em dinheiro, diga no pedido se precisa de troco.' : ''}`; });
+  })();
 
   /* ---------- aviso (toast) ---------- */
   const avisoEl = $('[data-aviso]');
@@ -540,12 +552,12 @@
       el.classList.toggle('is-fechando', s.fechando);
     });
     $$('[data-status-curto]').forEach(el => {
-      el.textContent = s.aberto ? (s.fechando ? `Fecha em ${FECHA - s.min} min` : 'Forno aceso agora') : `Fechado · abre ${proxima}`;
+      el.textContent = s.aberto ? (s.fechando ? `Fecha em ${FECHA - s.min} min` : `Aberto até ${hora(FECHA)}`) : `Fechado · abre ${proxima}`;
     });
     $$('[data-status-longo]').forEach(el => {
       el.textContent = s.aberto
         ? (s.fechando ? `Últimos pedidos: fecha em ${FECHA - s.min} min` : `Forno aceso · pedidos até as ${hora(FECHA)}`)
-        : (!s.abreHoje ? `Hoje o forno descansa · volta ${proxima}` : `Forno apagado · acende ${proxima}`);
+        : (!s.abreHoje ? `Folga hoje · volta ${proxima}` : `Forno apagado · acende ${proxima}`);
     });
     // relógio
     const txt = $('[data-relogio-txt]');
@@ -580,6 +592,10 @@
       av.textContent = s.aberto ? '' : `O forno está apagado agora (abre ${proxima}). Pode mandar o pedido mesmo assim: a Rafa's responde assim que abrir.`;
     }
   }
+  // horários escritos na página saem do config
+  $$('[data-hora-abre]').forEach(el => { el.textContent = hora(ABRE); });
+  $$('[data-hora-fecha]').forEach(el => { el.textContent = hora(FECHA); });
+  $$('[data-hora-meio]').forEach(el => { el.textContent = hora(Math.round((ABRE + FECHA) / 2)); });
   atualizarStatus();
   setInterval(atualizarStatus, 30000);
   (() => {
@@ -671,6 +687,9 @@
     $('[data-total]').textContent = taxa == null ? `${brl(sub)} + entrega` : brl(sub + taxa);
     $$('[data-qtd]').forEach(el => { el.textContent = qtd; });
     $$('[data-total-curto]').forEach(el => { el.textContent = reais(sub); });
+    // barra do celular: com itens, a sacola vira o botão principal
+    const bm = $('[data-barra-movel]');
+    if (bm) bm.classList.toggle('tem-itens', qtd > 0);
   }
 
   $('[data-itens]').addEventListener('click', e => {
@@ -939,15 +958,15 @@
       ? normal(`${s.nome} ${s.ingredientes} ${C.categorias[s.categoria].nome}`).includes(q)
       : (aba === 'todos' || s.categoria === aba)));
     listaEl.innerHTML = itens.map((s, i) => {
-      const pc = C.precos[s.categoria], esp = /especial/i.test(s.categoria);
+      const pc = C.precos[s.categoria], esp = /especial/i.test(s.categoria), foto = fotoDe(s.id);
       return `<li class="item" data-id="${s.id}">
         <span class="item__num">${String(i + 1).padStart(2, '0')}</span>
-        <img class="item__thumb" src="${Ilustra.url(s.id)}" alt="" width="76" height="76" loading="lazy">
+        <img class="item__thumb" src="${foto ? arq(foto + '-m.webp') : Ilustra.url(s.id)}" alt="" width="76" height="76" loading="lazy">
         <div class="item__txt">
           <h3 class="item__nome">${esc(s.nome)}${esp ? '<span class="item__selo">Especial</span>' : ''}</h3>
           <p class="item__ingr">${esc(s.ingredientes)}</p>
         </div>
-        <p class="item__preco"><span>P <b>${brl(pc.P)}</b></span><br><span>G <b>${brl(pc.G)}</b></span></p>
+        <p class="item__preco"><span>P <b>${reais(pc.P)}</b></span><span>G <b>${reais(pc.G)}</b></span></p>
         <button class="item__add" type="button" data-abrir="${s.id}" aria-label="Escolher tamanho e adicionar ${esc(s.nome)}"><svg><use href="#i-mais"/></svg></button>
       </li>`;
     }).join('');
@@ -962,6 +981,7 @@
     aba = b.dataset.aba;
     busca = '';
     $('[data-busca]').value = '';
+    $('[data-busca-caixa]').classList.remove('tem-texto');
     renderAbas();
     renderLista(true);
   });
@@ -977,6 +997,8 @@
   let buscaT;
   $('[data-busca]').addEventListener('input', e => {
     clearTimeout(buscaT);
+    // no celular a busca vira um ícone; com texto ela fica aberta
+    $('[data-busca-caixa]').classList.toggle('tem-texto', !!e.target.value);
     buscaT = setTimeout(() => { busca = e.target.value; renderAbas(); renderLista(false); }, 120);
   });
   let refT;
@@ -1055,19 +1077,21 @@
     const regua = $('[data-regua]');
     regua.style.width = `${f(k * 100)}%`;
     regua.style.maxWidth = `${Math.round(k * 560)}px`;
-    $('[data-regua-txt]').textContent = `${t.cm} cm · ${t.fatias} fatias`;
+    $('[data-regua-txt]').innerHTML = `${esc(t.nome)} · ${t.cm} cm<i> · ${t.fatias} fatias</i>`;
     $('[data-viz-legenda]').innerHTML = n
       ? monte.sabores.map(id => `<b>${esc(`${n > 1 ? FRACAO[n] + ' ' : ''}${porId[id].nome}`)}</b>`).join(' + ') + (monte.borda ? ` · borda de ${esc(monte.borda.toLowerCase())}` : '')
       : `Escolha até ${maxSab()} sabores. A pizza se monta aqui.`;
 
     // resumo e preço
     const linhas = $('[data-resumo-linhas]'), btn = $('[data-adicionar]'), txt = $('[data-adicionar-txt]'), mini = $('[data-resumo-mini]');
+    const vizPreco = $('[data-viz-preco]');
     if (!n) {
       const min = Math.min(...catsDoTipo(monte.tipo).map(c => C.precos[c][monte.tam]));
       linhas.innerHTML = `<p><span>${t.nome} · ${t.cm} cm · ${t.fatias} fatias</span><b>a partir de ${brl(min)}</b></p>`;
       txt.textContent = 'Escolha pelo menos um sabor';
       btn.disabled = true;
       mini.innerHTML = `${t.nome} ${t.cm} cm, a partir de <b>${brl(min)}</b>`;
+      vizPreco.innerHTML = `<small>a partir de</small>${reais(min)}`;
       return;
     }
     const catTopo = monte.sabores.map(id => porId[id].categoria).reduce((a, c) => (C.precos[c][monte.tam] > C.precos[a][monte.tam] ? c : a));
@@ -1080,6 +1104,7 @@
     mini.innerHTML = [`${t.nome} <b>${reais(C.precos[catTopo][monte.tam])}</b>`, n > 1 ? `${n - 1} ${n > 2 ? 'sabores' : 'sabor'} a mais <b>${reais((n - 1) * C.saborExtra)}</b>` : '', monte.borda ? `borda <b>${reais(C.borda.preco)}</b>` : ''].filter(Boolean).join(' + ');
     txt.textContent = `Colocar na sacola · ${brl(total)}`;
     btn.disabled = false;
+    vizPreco.innerHTML = `<small>total da pizza</small>${brl(total)}`;
   }
   function trocarTipo(t) {
     if (t === monte.tipo) return;
@@ -1174,7 +1199,7 @@
     else partes.push("A taxa de entrega a Rafa's confirma no WhatsApp, junto com o pedido.");
     if (E.tempo) partes.push(`Tempo médio: ${E.tempo}.`);
     if (E.retirada) partes.push('Também dá pra retirar no balcão.');
-    $('[data-entrega-texto]').textContent = partes.join(' ');
+    $$('[data-entrega-texto]').forEach(el => { el.textContent = partes.join(' '); });
     if (temBairros()) {
       const ul = $('[data-bairros]');
       ul.innerHTML = E.bairros.map(b => `<li><span>${esc(b.nome)}</span><b>${b.taxa ? brl(b.taxa) : 'grátis'}</b></li>`).join('');
@@ -1192,14 +1217,11 @@
      CABEÇALHO E BARRA DO CELULAR
      ======================================================================= */
   const nav = $('#nav'), barraMovel = $('[data-barra-movel]');
-  let ultimoY = window.scrollY, pedidoRolar = false;
+  let pedidoRolar = false;
   function aoRolar() {
     const y = window.scrollY;
     nav.classList.toggle('is-rolado', y > 30);
-    if (y <= 300 || y < ultimoY - 4) nav.classList.remove('is-escondido');
-    else if (y > ultimoY + 4) nav.classList.add('is-escondido');
     barraMovel.classList.toggle('is-visivel', y > innerHeight * .7 && !sacolaAberta);
-    ultimoY = y;
     pedidoRolar = false;
   }
   addEventListener('scroll', () => { if (!pedidoRolar) { pedidoRolar = true; requestAnimationFrame(aoRolar); } }, { passive: true });
@@ -1220,10 +1242,15 @@
     const ctx = cv.getContext('2d');
     if (!ctx) return;
     let w = 0, h = 0, ps = [], raf = 0, rodando = false;
+    // as cores das brasas vêm do CSS (--particula-a, --particula-b), junto com a paleta
+    const css = getComputedStyle(html);
+    const corA = css.getPropertyValue('--particula-a').trim() || '255,214,140';
+    const corB = css.getPropertyValue('--particula-b').trim() || '255,122,46';
+    const modoMistura = css.getPropertyValue('--particula-modo').trim() || 'lighter';
     const nova = espalhar => ({
       x: Math.random() * w, y: espalhar ? Math.random() * h : h + 8,
       vy: .25 + Math.random() * .85, vx: (Math.random() - .5) * .25, r: .5 + Math.random() * 1.9,
-      fase: Math.random() * 100, vida: 0, max: 260 + Math.random() * 420, cor: Math.random() < .22 ? '255,214,140' : '255,122,46'
+      fase: Math.random() * 100, vida: 0, max: 260 + Math.random() * 420, cor: Math.random() < .22 ? corA : corB
     });
     function medir() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -1236,7 +1263,7 @@
     }
     function quadro() {
       ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = modoMistura;
       for (const p of ps) {
         p.vida++;
         p.y -= p.vy;
@@ -1334,7 +1361,8 @@
     const tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
-        trigger: pin, start: 'top top', end: () => `+=${Math.round(innerHeight * 3.6)}`,
+        // no celular a rolagem da pizza é um pouco mais curta: o polegar chega antes no cardápio
+        trigger: pin, start: 'top top', end: () => `+=${Math.round(innerHeight * (celular() ? 3 : 3.6))}`,
         pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: st => gsap.set(barra, { scaleX: st.progress })
       }
@@ -1383,29 +1411,6 @@
   /* =======================================================================
      ANIMAÇÕES
      ======================================================================= */
-  function separarPalavras(el) {
-    const proc = (orig, dest) => {
-      orig.childNodes.forEach(n => {
-        if (n.nodeType === 3) {
-          n.textContent.split(/(\s+)/).forEach(parte => {
-            if (!parte) return;
-            if (/^\s+$/.test(parte)) dest.appendChild(document.createTextNode(' '));
-            else { const s = document.createElement('span'); s.className = 'p'; s.textContent = parte; dest.appendChild(s); }
-          });
-        } else if (n.nodeType === 1) {
-          const c = n.cloneNode(false);
-          dest.appendChild(c);
-          proc(n, c);
-        }
-      });
-    };
-    const frag = document.createDocumentFragment();
-    proc(el, frag);
-    el.textContent = '';
-    el.appendChild(frag);
-    return $$('.p', el);
-  }
-
   $$('[data-brasas]').forEach(cv => { if (!reduz) brasas(cv); });
   explode();
 
@@ -1414,21 +1419,16 @@
     // hero
     const heroImg = $('[data-hero-pizza] img');
     const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    intro.from(heroImg, { scale: .5, rotation: -110, autoAlpha: 0, duration: 2 }, 0)
+    // no celular a pizza nasce de baixo, como um sol; no computador ela chega girando pela direita
+    intro.from(heroImg, celular() ? { yPercent: 45, scale: .7, rotation: -90, autoAlpha: 0, duration: 2.2 } : { scale: .5, rotation: -110, autoAlpha: 0, duration: 2 }, 0)
       .from('.hero__sombra', { scale: .5, autoAlpha: 0, duration: 1.8 }, 0)
       .from('.hero__titulo .linha > span', { yPercent: 115, duration: 1.2, stagger: .1 }, .2)
-      .from(['.hero__olho', '.hero__sub', '.hero__ctas', '.hero__fatos'], { y: 24, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out' }, .5)
+      .from(['.hero__olho', '.hero__sub', '.hero__ctas'], { y: 24, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out' }, .5)
       .from('[data-gigante]', { yPercent: 16, autoAlpha: 0, duration: 1.8, ease: 'power3.out' }, .1)
       .add(() => { gsap.to(heroImg, { rotation: '+=360', duration: 150, repeat: -1, ease: 'none' }); });
     const sobreHero = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
     gsap.to('[data-hero-pizza]', { yPercent: 20, rotation: 70, scale: .9, ease: 'none', scrollTrigger: sobreHero });
     gsap.to('[data-gigante]', { xPercent: -14, ease: 'none', scrollTrigger: Object.assign({}, sobreHero) });
-
-    // manifesto, palavra por palavra
-    $$('[data-palavras]').forEach(p => {
-      const ps = separarPalavras(p);
-      gsap.to(ps, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 78%', end: 'bottom 42%', scrub: true } });
-    });
 
     // títulos em linhas
     $$('[data-split]').forEach(t => {
@@ -1444,7 +1444,7 @@
       gsap.set(els, { y: 34, opacity: 0 });
       ScrollTrigger.batch(els, { start: 'top 94%', once: true, onEnter: b => gsap.to(b, { y: 0, opacity: 1, duration: .9, ease: 'power3.out', stagger: .08, overwrite: true }) });
     };
-    ['.secao-topo .rotulo', '.secao-topo__apoio', '.classico', '.cardapio__barra', '.cardapio__info', '.lista', '.monte__visual', '.monte__painel > .passo', '.relogio', '.ritual__info', '.passos li', '.prova__cartao', '.depoimento', '.faq details', '.rodape > *'].forEach(sobe);
+    ['.secao-topo .rotulo', '.classicos__rotulo', '.classico', '.cardapio__info', '.lista', '.monte__painel > .passo', '.relogio', '.ritual__info', '.prova__cartao', '.depoimento', '.faq details', '.rodape > *'].forEach(sobe);
 
     // final
     gsap.fromTo('[data-final-pizza]', { rotation: -80, yPercent: 30 }, { rotation: 0, yPercent: 0, ease: 'none', scrollTrigger: { trigger: '.final', start: 'top bottom', end: 'bottom bottom', scrub: true } });

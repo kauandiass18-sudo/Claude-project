@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rafa's Pizzaria · Delivery em Vargeão</title>
 <meta name="description" content="Rafa's Pizzaria: 30 sabores de pizza, salgadas e doces, com delivery em Vargeão (SC). Monte a sua, meio a meio se quiser, e peça direto no WhatsApp. De quarta a segunda, das 19h às 22h.">
-<meta name="theme-color" content="#0d0907">
+<meta name="theme-color" content="#110d0b">
 <!-- Endereço público do site: se for para um domínio próprio, troque nas 4 linhas com "github.io" abaixo. -->
 <link rel="canonical" href="https://kauandiass18-sudo.github.io/Claude-project/rafaspizzaria/">
 <meta property="og:type" content="website">
@@ -43,21 +43,21 @@
 
 <div class="grao" aria-hidden="true"></div>
 
-<!-- ============ NAV ============ -->
+<!-- ============ CABEÇALHO ============ -->
 <header class="nav" id="nav">
-  <div class="faixa">
-    <p><span class="status" data-status><i></i><b data-status-curto>…</b></span><span class="faixa__sep">·</span><span>Delivery em Vargeão</span><span class="faixa__sep faixa__dias">·</span><span class="faixa__dias">Quarta a segunda, 19h às 22h</span><span class="faixa__sep faixa__extra">·</span><span class="faixa__extra">Pedidos pelo WhatsApp</span></p>
-  </div>
   <div class="nav__barra">
     <a class="nav__marca" href="#topo" aria-label="Rafa's Pizzaria, voltar ao topo">
       <img src="assets/img/logo-rafas.webp" alt="" width="44" height="44">
-      <span>Rafa's<em>Pizzaria</em></span>
+      <span class="nav__txt">
+        <span class="nav__nome">Rafa's<em>Pizzaria</em></span>
+        <span class="status nav__status" data-status><i></i><b data-status-curto>…</b></span>
+      </span>
     </a>
     <nav class="nav__links" aria-label="Seções">
       <a href="#cardapio">Cardápio</a>
-      <a href="#monte">Meio a meio</a>
+      <a href="#monte">Monte a sua</a>
       <a href="#promocoes" data-nav-promo hidden>Promoções</a>
-      <a href="#entrega">Entrega</a>
+      <a href="#entrega">Horário</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
     <div class="nav__acoes">
@@ -71,17 +71,10 @@
 
 <main>
 
-<!-- ============ HERO ============ -->
+<!-- ============ TOPO ============ -->
 <section class="hero" id="topo">
   <canvas class="brasas" data-brasas aria-hidden="true"></canvas>
-  <div class="hero__brilho" aria-hidden="true"></div>
   <div class="hero__gigante" aria-hidden="true" data-gigante>RAFA'S</div>
-
-  <div class="hero__pizza" aria-hidden="true">
-    <div class="hero__pizza-giro" data-hero-pizza><span class="hero__sombra"></span>
-      <img src="assets/img/sabores/bacon-com-milho.webp" alt="" width="900" height="900" fetchpriority="high">
-    </div>
-  </div>
 
   <div class="hero__conteudo">
     <p class="hero__olho">
@@ -92,39 +85,23 @@
       <span class="linha"><span>às 19h. A fome,</span></span>
       <span class="linha"><span><em>bem antes.</em></span></span>
     </h1>
-    <p class="hero__sub">30 sabores, do Calabresa ao Kinder Bueno. Monte a sua, meio a meio se quiser, e peça direto no WhatsApp. Delivery em Vargeão.</p>
+    <p class="hero__sub">Pizza no delivery em Vargeão. Monte a sua, meio a meio se quiser, e peça direto no WhatsApp.</p>
     <div class="hero__ctas">
       <a class="btn btn--brasa" href="#monte" data-magnetico>Montar minha pizza <svg><use href="#i-seta"/></svg></a>
       <a class="btn btn--linha" href="#cardapio">Ver cardápio</a>
     </div>
-    <ul class="hero__fatos">
-      <li><b>30</b> sabores</li>
-      <li><b>P</b> 25 cm · <b>G</b> 35 cm</li>
-      <li><b>Qua–Seg</b> 19h às 22h</li>
-    </ul>
   </div>
 
-  <a class="hero__rolar" href="#manifesto" aria-label="Rolar para baixo"><span></span></a>
-</section>
-
-<!-- ============ FAIXA CORRIDA ============ -->
-<div class="corrida" aria-hidden="true">
-  <div class="corrida__trilho">
-    <span>30 sabores</span><i>✦</i><span>Meio a meio</span><i>✦</i><span>Borda recheada</span><i>✦</i><span>Salgadas e doces</span><i>✦</i><span>Pedido no WhatsApp</span><i>✦</i><span>Delivery em Vargeão</span><i>✦</i>
-    <span>30 sabores</span><i>✦</i><span>Meio a meio</span><i>✦</i><span>Borda recheada</span><i>✦</i><span>Salgadas e doces</span><i>✦</i><span>Pedido no WhatsApp</span><i>✦</i><span>Delivery em Vargeão</span><i>✦</i>
+  <div class="hero__pizza" aria-hidden="true">
+    <div class="hero__pizza-giro" data-hero-pizza><span class="hero__sombra"></span>
+      <img src="assets/img/sabores/bacon-com-milho.webp" alt="" width="900" height="900" fetchpriority="high">
+    </div>
   </div>
-</div>
 
-<!-- ============ MANIFESTO ============ -->
-<section class="manifesto" id="manifesto">
-  <p class="manifesto__texto" data-palavras>
-    Bateu a fome, o dia foi longo e ninguém quer cozinhar? É pra essa hora que
-    <em>o forno da Rafa's acende.</em> Massa no ponto, recheio até a borda e o pedido
-    resolvido numa mensagem só.
-  </p>
+  <a class="hero__rolar" href="#tamanhos" aria-label="Rolar para baixo"><span></span></a>
 </section>
 
-<!-- ============ EXPLODE (assinatura) ============ -->
+<!-- ============ A PIZZA QUE SE ABRE (assinatura) ============ -->
 <section class="explode" id="tamanhos" aria-label="Tamanhos, sabores e bordas">
   <div class="explode__pin" data-explode>
     <div class="explode__palco" data-palco aria-hidden="true">
@@ -140,26 +117,26 @@
       <article class="leg" data-leg="0">
         <p class="leg__num">01 <span>/ 04</span></p>
         <h2 class="leg__titulo">Pequena,<br> <em>25 cm.</em></h2>
-        <p class="leg__texto">8 fatias. Pra dividir com alguém (ou não).</p>
+        <p class="leg__texto">8 fatias, pra dividir. Ou não.</p>
         <p class="leg__preco">a partir de <b>R$ <span data-contador="35">35</span></b></p>
       </article>
       <article class="leg" data-leg="1">
         <p class="leg__num">02 <span>/ 04</span></p>
         <h2 class="leg__titulo">Grande,<br> <em>35 cm.</em></h2>
-        <p class="leg__texto">12 fatias. A da família, a do futebol, a da sexta.</p>
+        <p class="leg__texto">12 fatias. A da família toda.</p>
         <p class="leg__preco">a partir de <b>R$ <span data-contador="65">65</span></b></p>
       </article>
       <article class="leg" data-leg="2">
         <p class="leg__num">03 <span>/ 04</span></p>
         <h2 class="leg__titulo">Meio a meio?<br> <em>Pode.</em></h2>
-        <p class="leg__texto">Mais de um sabor na mesma pizza, salgada ou doce. Cada sabor a mais é só:</p>
-        <p class="leg__preco"><b>+ R$ <span data-contador="5">5</span></b></p>
+        <p class="leg__texto" data-leg-sabores>Até 3 sabores na grande e 2 na pequena.</p>
+        <p class="leg__preco">cada sabor a mais <b>+ R$ <span data-contador="5">5</span></b></p>
       </article>
       <article class="leg" data-leg="3">
         <p class="leg__num">04 <span>/ 04</span></p>
         <h2 class="leg__titulo">Borda<br> <em>recheada.</em></h2>
-        <p class="leg__texto">Cheddar ou catupiry nas salgadas. Chocolate preto ou branco nas doces.</p>
-        <p class="leg__preco"><b>+ R$ <span data-contador="10">10</span></b></p>
+        <p class="leg__texto">Cheddar ou catupiry. Nas doces, chocolate.</p>
+        <p class="leg__preco">em qualquer tamanho <b>+ R$ <span data-contador="10">10</span></b></p>
       </article>
     </div>
 
@@ -167,46 +144,38 @@
   </div>
 </section>
 
-<!-- ============ CLÁSSICOS (fotos) ============ -->
-<section class="classicos" id="classicos">
-  <header class="secao-topo secao-topo--linha">
-    <div>
-      <p class="rotulo">Clássicos da casa</p>
-      <h2 class="titulo-secao" data-split>
-        <span class="linha"><span>Pra quem já</span></span>
-        <span class="linha"><span><em>sabe o que quer.</em></span></span>
-      </h2>
-    </div>
-    <p class="secao-topo__apoio">Escolha o tamanho e mande pra sacola. Dá pra trocar a borda e deixar um recado pra cozinha.</p>
-  </header>
-  <div class="classicos__trilho" data-classicos></div>
-</section>
-
-<!-- ============ CARDÁPIO ============ -->
-<section class="cardapio" id="cardapio">
+<!-- ============ CARDÁPIO (clássicos com foto + lista completa) ============ -->
+<section class="cardapio modo-b" id="cardapio">
   <header class="secao-topo">
-    <p class="rotulo">Cardápio completo</p>
+    <p class="rotulo">Cardápio</p>
     <h2 class="titulo-secao" data-split>
       <span class="linha"><span>Trinta sabores.</span></span>
       <span class="linha"><span><em>Escolha sem pressa.</em></span></span>
     </h2>
   </header>
 
-  <div class="cardapio__barra">
-    <div class="abas" role="tablist" aria-label="Categorias do cardápio" data-abas></div>
-    <label class="busca">
-      <span class="sr-only">Buscar no cardápio</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg>
-      <input type="search" placeholder="Buscar sabor ou ingrediente" autocomplete="off" data-busca>
-    </label>
-  </div>
-  <div class="cardapio__info">
-    <p class="cardapio__nota" data-nota-base></p>
-    <p class="cardapio__preco" data-preco-categoria></p>
+  <div class="classicos" id="classicos">
+    <p class="classicos__rotulo">Os clássicos da casa</p>
+    <div class="classicos__trilho" data-classicos></div>
   </div>
 
-  <ol class="lista" data-lista></ol>
-  <p class="lista__vazia" data-lista-vazia hidden>Nenhum sabor com esse nome ou ingrediente. Tenta outro?</p>
+  <div class="cardapio__corpo">
+    <div class="cardapio__barra">
+      <div class="abas" role="tablist" aria-label="Categorias do cardápio" data-abas></div>
+      <label class="busca" data-busca-caixa>
+        <span class="sr-only">Buscar no cardápio</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></g></svg>
+        <input type="search" placeholder="Buscar sabor ou ingrediente" autocomplete="off" data-busca>
+      </label>
+    </div>
+    <div class="cardapio__info">
+      <p class="cardapio__nota" data-nota-base></p>
+      <p class="cardapio__preco" data-preco-categoria></p>
+    </div>
+
+    <ol class="lista" data-lista></ol>
+    <p class="lista__vazia" data-lista-vazia hidden>Nenhum sabor com esse nome ou ingrediente. Tenta outro?</p>
+  </div>
 
   <div class="previa" data-previa aria-hidden="true"><img alt=""></div>
 </section>
@@ -226,8 +195,11 @@
       <div class="monte__pizza" data-viz>
         <svg viewBox="0 0 600 600" data-viz-svg role="img" aria-label="Prévia da pizza montada"></svg>
       </div>
-      <div class="monte__regua" data-regua><span></span><b data-regua-txt>35 cm · 12 fatias</b><span></span></div>
-      <p class="monte__legenda" data-viz-legenda></p>
+      <div class="monte__info">
+        <div class="monte__regua" data-regua><span></span><b data-regua-txt>Grande · 35 cm<i> · 12 fatias</i></b><span></span></div>
+        <p class="monte__legenda" data-viz-legenda></p>
+        <p class="monte__preco" data-viz-preco></p>
+      </div>
     </div>
 
     <div class="monte__painel">
@@ -272,7 +244,7 @@
   </div>
 </section>
 
-<!-- ============ PROMOÇÕES (config) ============ -->
+<!-- ============ PROMOÇÕES (aparecem quando houver no config) ============ -->
 <section class="promos" id="promocoes" hidden data-promos-secao>
   <header class="secao-topo">
     <p class="rotulo">Promoções</p>
@@ -284,10 +256,10 @@
   <div class="promos__grade" data-promos></div>
 </section>
 
-<!-- ============ ENTREGA / HORÁRIOS ============ -->
-<section class="ritual" id="entrega">
+<!-- ============ HORÁRIO E ENTREGA ============ -->
+<section class="ritual modo-b" id="entrega">
   <header class="secao-topo">
-    <p class="rotulo">Entrega e horários</p>
+    <p class="rotulo">Horário e entrega</p>
     <h2 class="titulo-secao" data-split>
       <span class="linha"><span>O forno tem hora.</span></span>
       <span class="linha"><span><em>E é sempre de noite.</em></span></span>
@@ -299,19 +271,19 @@
       <svg viewBox="0 0 320 190" aria-hidden="true">
         <defs>
           <linearGradient id="arcoBrasa" x1="0" x2="1">
-            <stop offset="0" stop-color="#ff5a2c"/><stop offset="1" stop-color="#f4b350"/>
+            <stop offset="0" class="relogio__cor-1"/><stop offset="1" class="relogio__cor-2"/>
           </linearGradient>
         </defs>
-        <path d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="rgba(246,234,214,.1)" stroke-width="14" stroke-linecap="round"/>
+        <path class="relogio__trilho" d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke-width="14" stroke-linecap="round"/>
         <path d="M30 170 A130 130 0 0 1 290 170" fill="none" stroke="url(#arcoBrasa)" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" data-relogio-arco/>
-        <g data-relogio-ponteiro><line x1="160" y1="170" x2="160" y2="62" stroke="#f6ead6" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="170" r="7" fill="#f6ead6"/></g>
-        <text x="30" y="188" text-anchor="middle">19h</text><text x="160" y="28" text-anchor="middle">20h30</text><text x="290" y="188" text-anchor="middle">22h</text>
+        <g class="relogio__ponteiro" data-relogio-ponteiro><line x1="160" y1="170" x2="160" y2="62" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="170" r="7"/></g>
+        <text x="30" y="188" text-anchor="middle" data-hora-abre>19h</text><text x="160" y="28" text-anchor="middle" data-hora-meio>20h30</text><text x="290" y="188" text-anchor="middle" data-hora-fecha>22h</text>
       </svg>
-      <p class="relogio__agora" data-relogio-txt>…</p>
     </div>
 
     <div class="ritual__info">
-      <p class="ritual__horas"><b>19h</b><span>às</span><b>22h</b></p>
+      <p class="ritual__agora" data-relogio-txt>…</p>
+      <p class="ritual__horas"><b data-hora-abre>19h</b><span>às</span><b data-hora-fecha>22h</b></p>
       <ul class="semana" data-semana aria-label="Dias de funcionamento"></ul>
       <div class="ritual__entrega">
         <p><svg><use href="#i-pino"/></svg> <b>Delivery em Vargeão · SC</b></p>
@@ -320,29 +292,23 @@
       </div>
     </div>
   </div>
-
-  <ol class="passos">
-    <li><span>01</span><h3>Escolha</h3><p>Pelo cardápio ou montando a sua aqui no site: tamanho, sabores e borda.</p></li>
-    <li><span>02</span><h3>Mande no zap</h3><p>A mensagem vai prontinha pro WhatsApp da Rafa's, com tudo o que você escolheu.</p></li>
-    <li><span>03</span><h3>Receba quentinha</h3><p>A Rafa's confirma o total e a entrega. Agora é só esperar a campainha.</p></li>
-  </ol>
 </section>
 
-<!-- ============ PROVA ============ -->
+<!-- ============ QUEM PROVA ============ -->
 <section class="prova" id="clientes">
   <div class="prova__cartao" data-prova>
     <img class="prova__logo" src="assets/img/logo-rafas.webp" alt="Logo da Rafa's Pizzaria" width="120" height="120" loading="lazy">
     <div>
       <p class="rotulo">Quem prova, conta</p>
       <h2 class="titulo-secao titulo-secao--menor">Os feedbacks estão <em>no Instagram.</em></h2>
-      <p class="prova__texto">Mais de 1.200 pessoas acompanham a Rafa's por lá. Nos destaques <b>Feedbacks</b> e <b>Clientes</b> tem o que a galera de Vargeão anda falando, sem filtro.</p>
+      <p class="prova__texto">Mais de 1.200 seguidores. O que a galera diz fica nos destaques <b>Feedbacks</b> e <b>Clientes</b>.</p>
       <a class="btn btn--linha" href="#" data-link-insta target="_blank" rel="noopener"><svg><use href="#i-insta"/></svg> <span data-insta-user>@rafas.pizzaria</span></a>
     </div>
   </div>
   <div class="depoimentos" data-depoimentos hidden></div>
 </section>
 
-<!-- ============ FAQ ============ -->
+<!-- ============ DÚVIDAS ============ -->
 <section class="faq" id="duvidas">
   <header class="secao-topo">
     <p class="rotulo">Dúvidas</p>
@@ -354,27 +320,19 @@
   <div class="faq__lista">
     <details>
       <summary>Como faço o pedido?</summary>
-      <p>Monte a pizza aqui no site, coloque na sacola e toque em <b>Enviar pedido no WhatsApp</b>. A mensagem vai pronta, com tamanho, sabores, borda e endereço. Se preferir, é só chamar no <a href="#" data-link-whats data-whats-exibicao>(49) 92003-7842</a>.</p>
+      <p>Monte a pizza aqui, coloque na sacola e toque em <b>Enviar pedido no WhatsApp</b>. A mensagem chega pronta pra Rafa's. Se preferir, chame no <a href="#" data-link-whats target="_blank" rel="noopener" data-whats-exibicao>(49) 92003-7842</a>.</p>
     </details>
     <details>
-      <summary>Posso pedir mais de um sabor na mesma pizza?</summary>
-      <p>Pode. A cada sabor adicionado o valor sobe <b>R$ 5</b>, tanto na salgada quanto na doce.</p>
+      <summary>Quanto custa a entrega?</summary>
+      <p>O delivery é em Vargeão. <span data-entrega-texto>A taxa de entrega a Rafa's confirma no WhatsApp, junto com o pedido.</span></p>
     </details>
     <details>
-      <summary>Quais são os tamanhos?</summary>
-      <p><b>Pequena:</b> 25 cm, 8 fatias. <b>Grande:</b> 35 cm, 12 fatias.</p>
+      <summary>Como posso pagar?</summary>
+      <p data-faq-pagamento>Pix, cartão ou dinheiro. Se for em dinheiro, diga no pedido se precisa de troco.</p>
     </details>
     <details>
-      <summary>Tem borda recheada?</summary>
-      <p>Tem, por <b>+ R$ 10</b>: cheddar ou catupiry nas salgadas, chocolate preto ou branco nas doces.</p>
-    </details>
-    <details>
-      <summary>Que horas vocês abrem?</summary>
-      <p>De <b>quarta a segunda, das 19h às 22h</b>. Na terça o forno descansa.</p>
-    </details>
-    <details>
-      <summary>Entregam onde? Quanto é a entrega?</summary>
-      <p>O delivery é em Vargeão. A taxa e o tempo de entrega a Rafa's confirma no WhatsApp, junto com o pedido.</p>
+      <summary>Dá pra pedir meio a meio?</summary>
+      <p data-faq-sabores>Dá: até 3 sabores na grande e 2 na pequena. Cada sabor a mais custa R$ 5.</p>
     </details>
   </div>
 </section>
@@ -390,7 +348,7 @@
     </h2>
     <div class="hero__ctas hero__ctas--centro">
       <a class="btn btn--brasa" href="#monte" data-magnetico>Montar minha pizza <svg><use href="#i-seta"/></svg></a>
-      <a class="btn btn--whats" href="#" data-link-whats target="_blank" rel="noopener"><svg><use href="#i-whats"/></svg> Chamar no WhatsApp</a>
+      <a class="btn btn--linha" href="#" data-link-whats target="_blank" rel="noopener"><svg><use href="#i-whats"/></svg> Chamar no WhatsApp</a>
     </div>
   </div>
 </section>
@@ -403,13 +361,13 @@
     <img src="assets/img/logo-rafas.webp" alt="Rafa's Pizzaria Delivery" width="88" height="88" loading="lazy">
     <p><b>Rafa's Pizzaria</b><br>Delivery em Vargeão · SC</p>
   </div>
-  <nav class="rodape__col" aria-label="Rodapé">
+  <nav class="rodape__col rodape__nav" aria-label="Rodapé">
     <p class="rotulo">Navegue</p>
-    <p><a href="#cardapio">Cardápio</a><br><a href="#monte">Meio a meio</a><br><a href="#entrega">Entrega</a><br><a href="#duvidas">Dúvidas</a></p>
+    <p><a href="#cardapio">Cardápio</a><br><a href="#monte">Monte a sua</a><br><a href="#entrega">Horário</a><br><a href="#duvidas">Dúvidas</a></p>
   </nav>
   <div class="rodape__col">
     <p class="rotulo">Horário</p>
-    <p>Quarta a segunda<br>19h às 22h<br><span class="rodape__fraco">Terça: fechado</span></p>
+    <p>Quarta a segunda<br><span data-hora-abre>19h</span> às <span data-hora-fecha>22h</span><br><span class="rodape__fraco">Terça: fechado</span></p>
   </div>
   <div class="rodape__col">
     <p class="rotulo">Pedidos</p>
@@ -495,10 +453,11 @@
   </div>
 </div>
 
-<!-- barra fixa no celular -->
+<!-- barra fixa no celular: sem itens, "Montar minha pizza"; com itens, a sacola -->
 <div class="barra-movel" data-barra-movel>
-  <button type="button" class="barra-movel__sacola" data-abrir-sacola><svg><use href="#i-sacola"/></svg> <span data-qtd>0</span> · <b data-total-curto>R$ 0</b></button>
-  <a class="btn btn--brasa" href="#monte">Montar pizza</a>
+  <button type="button" class="barra-movel__sacola" data-abrir-sacola><svg><use href="#i-sacola"/></svg><span class="barra-movel__qtd" data-qtd>0</span><span class="barra-movel__ver">Ver sacola</span><b data-total-curto>R$ 0</b></button>
+  <a class="btn btn--brasa barra-movel__montar" href="#monte" aria-label="Montar uma pizza"><span>Montar minha pizza</span><svg><use href="#i-mais"/></svg></a>
+  <a class="barra-movel__whats" href="#" data-link-whats target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><svg><use href="#i-whats"/></svg></a>
 </div>
 
 <div class="aviso" role="status" aria-live="polite" data-aviso></div>
