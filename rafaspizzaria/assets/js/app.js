@@ -1415,6 +1415,7 @@
     const heroImg = $('[data-hero-pizza] img');
     const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
     intro.from(heroImg, { scale: .5, rotation: -110, autoAlpha: 0, duration: 2 }, 0)
+      .from('.hero__sombra', { scale: .5, autoAlpha: 0, duration: 1.8 }, 0)
       .from('.hero__titulo .linha > span', { yPercent: 115, duration: 1.2, stagger: .1 }, .2)
       .from(['.hero__olho', '.hero__sub', '.hero__ctas', '.hero__fatos'], { y: 24, autoAlpha: 0, duration: 1, stagger: .08, ease: 'power3.out' }, .5)
       .from('[data-gigante]', { yPercent: 16, autoAlpha: 0, duration: 1.8, ease: 'power3.out' }, .1)
